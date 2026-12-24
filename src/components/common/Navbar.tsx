@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
@@ -26,6 +26,34 @@ export const Navbar: React.FC = () => {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement | null>(null);
+
+  // Close profile dropdown on click/touch anywhere outside or on Escape
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    const handleOutside = (event: MouseEvent | TouchEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setProfileMenuOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setProfileMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [profileMenuOpen]);
+
+  // Close profile dropdown when navigating to another page
+  useEffect(() => {
+    setProfileMenuOpen(false);
+  }, [location.pathname]);
 
   // Hide navbar on login screen
   if (location.pathname === '/login' || (location.pathname === '/' && !currentUser && !isGuest)) {
@@ -148,7 +176,10 @@ export const Navbar: React.FC = () => {
                 {/* Notifications Bell Dropdown */}
                 <div style={{ position: 'relative' }}>
                   <button
-                    onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
+                    onClick={() => {
+                      setNotifDropdownOpen(!notifDropdownOpen);
+                      setProfileMenuOpen(false);
+                    }}
                     style={{
                       width: '38px',
                       height: '38px',
@@ -271,34 +302,100 @@ export const Navbar: React.FC = () => {
                   )}
                 </div>
 
-                {/* Direct Link to My Profile */}
-                <Link
-                  to="/profile"
-                  title="My Profile"
-                  aria-label="My Profile"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '3px',
-                    borderRadius: 'var(--radius-pill)',
-                    border: '1px solid var(--border-light)',
-                    backgroundColor: '#FFFFFF',
-                    textDecoration: 'none'
-                  }}
-                >
-                  <img
-                    src={studentProfile?.avatarUrl || '/images/img.jpg'}
-                    alt={studentProfile?.fullName || 'My Profile'}
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      objectFit: 'cover',
-                      display: 'block'
+                {/* Profile Avatar Dropdown (My Profile + Log Out only) */}
+                <div ref={profileMenuRef} style={{ position: 'relative' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileMenuOpen(prev => !prev);
+                      setNotifDropdownOpen(false);
                     }}
-                  />
-                </Link>
+                    title="Profile menu"
+                    aria-label="Profile menu"
+                    aria-expanded={profileMenuOpen}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      padding: '3px',
+                      borderRadius: 'var(--radius-pill)',
+                      border: '1px solid var(--border-light)',
+                      backgroundColor: '#FFFFFF',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <img
+                      src={studentProfile?.avatarUrl || '/images/img.jpg'}
+                      alt={studentProfile?.fullName || 'My Profile'}
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        display: 'block'
+                      }}
+                    />
+                  </button>
+
+                  {profileMenuOpen && (
+                    <div style={{
+                      position: 'absolute',
+                      right: 0,
+                      top: '46px',
+                      width: '180px',
+                      backgroundColor: '#FFFFFF',
+                      borderRadius: 'var(--radius-lg)',
+                      border: '1px solid var(--border-light)',
+                      boxShadow: 'var(--shadow-lg)',
+                      padding: '6px',
+                      zIndex: 100
+                    }}>
+                      <Link
+                        to="/profile"
+                        onClick={() => setProfileMenuOpen(false)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          padding: '9px 10px',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          color: 'var(--text-main)',
+                          borderRadius: '8px',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        <User size={15} />
+                        <span>My Profile</span>
+                      </Link>
+                      <div style={{ height: '1px', backgroundColor: 'var(--border-light)', margin: '4px 0' }} />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          handleLogout();
+                        }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          padding: '9px 10px',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          color: '#DC2626',
+                          backgroundColor: 'transparent',
+                          border: 'none',
+                          borderRadius: '8px',
+                          width: '100%',
+                          textAlign: 'left',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <LogOut size={15} />
+                        <span>Log Out</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
               <>
