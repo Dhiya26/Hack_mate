@@ -1,0 +1,324 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users/{userId}
+    // Document ID: userId (matches auth.uid)
+    // Fields:
+    //   - uid: string (required, immutable)
+    //   - fullName: string
+    //   - email: string
+    //   - academicYear: string
+    //   - department: string
+    //   - skills: list
+    //   - projects: list
+    //   - availability: map
+    //   - onboardingCompleted: bool
+    // Subcollections:
+    //   - users/{userId}/notifications/{notificationId}
+    //       - id: string
+    //       - type: string
+    //       - title: string
+    //       - message: string
+    //       - isRead: bool
+    //       - createdAt: timestamp
+    //   - users/{userId}/myApplications/{applicationId}
+    //       - Mirrored application documents private to the applicant
+    //
+    // Collection: colleges/{collegeId}
+    // Document ID: collegeId
+    // Fields:
+    //   - id: string
+    //   - name: string
+    //   - code: string
+    //
+    // Collection: teams/{teamId}
+    // Document ID: teamId
+    // Fields:
+    //   - id: string
+    //   - name: string
+    //   - createdBy: string (leader uid, immutable)
+    //   - memberCount: number
+    //   - members: list of TeamMember maps
+    //   - memberIds: list of strings (UIDs of leader and members)
+    //   - openRoles: list of OpenRole maps
+    //   - status: string
+    //   - createdAt: timestamp
+    //   - updatedAt: timestamp
+    // Subcollections:
+    //   - teams/{teamId}/members/{memberId}
+    //       - userId: string
+    //       - fullName: string
+    //       - role: string
+    //       - membershipRole: string ('leader' | 'member')
+    //       - joinedAt: timestamp
+    //       - status: string
+    //   - teams/{teamId}/openRoles/{roleId}
+    //       - id: string
+    //       - title: string
+    //       - description: string
+    //       - status: string ('open' | 'filled')
+    //   - teams/{teamId}/applications/{applicationId}
+    //       - id: string
+    //       - applicantId: string (immutable)
+    //       - roleId: string
+    //       - status: string ('pending' | 'accepted' | 'rejected' | 'withdrawn')
+    //       - createdAt: timestamp
+    //
+    // Collection: invitations/{invitationId}
+    // Document ID: invitationId
+    // Fields:
+    //   - id: string
+    //   - teamId: string
+    //   - inviterId: string (leader uid)
+    //   - inviteeId: string (invited user uid)
+    //   - status: string ('pending' | 'accepted' | 'declined' | 'cancelled')
+    //
+    // Collection: connectionRequests/{requestId}
+    // Document ID: requestId
+    // Fields:
+    //   - id: string
+    //   - senderId: string (creator uid)
+    //   - receiverId: string (target uid)
+    //   - status: string ('pending' | 'accepted' | 'declined' | 'cancelled')
+    //
+    // Collection: matchingPreferences/{userId}
+    // Document ID: userId (matches auth.uid)
+    // Fields:
+    //   - User matching preferences
+    //
+    // Collection: chats/{teamId}
+    // Document ID: teamId (1:1 with team)
+    // Fields:
+    //   - id: string (matches teamId)
+    //   - teamId: string (required, immutable)
+    //   - teamName: string
+    //   - category: string (optional)
+    //   - memberIds: list of strings (array of UIDs of chat members)
+    //   - createdBy: string (UID of creator)
+    //   - createdAt: timestamp
+    //   - updatedAt: timestamp
+    //   - lastMessage: string (preview text)
+    //   - lastMessageAt: timestamp
+    //   - lastSenderId: string (optional)
+    //   - lastSenderName: string (optional)
+    // Subcollection: chats/{teamId}/messages/{messageId}
+    // Document ID: messageId
+    // Fields:
+    //   - id: string
+    //   - chatId: string (matches teamId)
+    //   - senderId: string (sender uid or 'system')
+    //   - senderName: string
+    //   - senderAvatar: string (optional)
+    //   - text: string (1..2000 chars)
+    //   - createdAt: timestamp
+    //
+    // ===============================================================
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isTeamLeader(teamId) {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/teams/$(teamId)).data.createdBy == request.auth.uid;
+    }
+
+    function isTeamMember(teamId) {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/teams/$(teamId)/members/$(request.auth.uid));
+    }
+
+    // Default deny for unmatched collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read student profiles
+      allow read: if isAuthenticated();
+      
+      // User can only create and update their own profile document
+      allow create: if isOwner(userId) && request.resource.data.uid == userId;
+      allow update: if isOwner(userId) && 
+                    // Prevent users from tampering with their uid
+                    request.resource.data.uid == resource.data.uid;
+      allow delete: if false; // Profiles cannot be deleted directly via client
+
+      // Notifications subcollection
+      match /notifications/{notificationId} {
+        // Users can only read, update (mark as read), and delete their own notifications
+        allow read: if isOwner(userId);
+        allow update: if isOwner(userId) && 
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+        allow delete: if isOwner(userId);
+        // Authenticated users or Cloud Functions can create notification records for events
+        allow create: if isAuthenticated();
+      }
+
+      // User's private mirrored applications subcollection
+      match /myApplications/{applicationId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // 2. Colleges collection (read-only for clients)
+    match /colleges/{collegeId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // 3. Teams collection
+    match /teams/{teamId} {
+      // Authenticated users can browse visible teams
+      allow read: if isAuthenticated();
+      
+      // Creating a team requires authentication, setting createdBy to sender's uid
+      allow create: if isAuthenticated() && 
+                    request.resource.data.createdBy == request.auth.uid &&
+                    request.resource.data.memberCount >= 1;
+      
+      // Only team leader can update team details or delete; or atomic memberCount/roster updates
+      allow update: if isTeamLeader(teamId) || 
+                    (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount', 'members', 'memberIds', 'updatedAt']));
+      allow delete: if isTeamLeader(teamId);
+
+      // Team Members subcollection
+      match /members/{memberId} {
+        allow read: if isAuthenticated();
+        // Leader can add/remove members, or accepted applicant can join
+        allow create: if isTeamLeader(teamId) || isOwner(memberId);
+        allow update: if isTeamLeader(teamId);
+        allow delete: if isTeamLeader(teamId) || isOwner(memberId);
+      }
+
+      // Open Roles subcollection
+      match /openRoles/{roleId} {
+        allow read: if isAuthenticated();
+        allow write: if isTeamLeader(teamId);
+      }
+
+      // Applications subcollection
+      match /applications/{applicationId} {
+        // Applicant and team leader can read
+        allow read: if isAuthenticated() && 
+                    (resource.data.applicantId == request.auth.uid || isTeamLeader(teamId));
+        
+        // Applicant can create an application for themselves
+        allow create: if isAuthenticated() && 
+                      request.resource.data.applicantId == request.auth.uid &&
+                      request.resource.data.status == 'pending';
+        
+        // Team leader can accept or reject; Applicant can withdraw their application
+        allow update: if (isTeamLeader(teamId) && 
+                         request.resource.data.status in ['accepted', 'rejected']) ||
+                        (isOwner(resource.data.applicantId) && 
+                         request.resource.data.status == 'withdrawn');
+        
+        allow delete: if isTeamLeader(teamId) || isOwner(resource.data.applicantId);
+      }
+    }
+
+    // 4. Invitations collection
+    match /invitations/{invitationId} {
+      // Both the inviter and invitee can read the invitation
+      allow read: if isAuthenticated() && 
+                  (resource.data.inviterId == request.auth.uid || 
+                   resource.data.inviteeId == request.auth.uid);
+      
+      // Team leader can send invitation
+      allow create: if isAuthenticated() && 
+                    request.resource.data.inviterId == request.auth.uid &&
+                    request.resource.data.status == 'pending';
+      
+      // Invitee can accept or decline; Inviter can cancel
+      allow update: if (isAuthenticated() && resource.data.inviteeId == request.auth.uid && 
+                       request.resource.data.status in ['accepted', 'declined']) ||
+                      (isAuthenticated() && resource.data.inviterId == request.auth.uid && 
+                       request.resource.data.status == 'cancelled');
+      
+      allow delete: if isAuthenticated() && 
+                    (resource.data.inviterId == request.auth.uid || 
+                     resource.data.inviteeId == request.auth.uid);
+    }
+
+    // 5. Connection Requests collection
+    match /connectionRequests/{requestId} {
+      allow read: if isAuthenticated() && 
+                  (resource.data.senderId == request.auth.uid || 
+                   resource.data.receiverId == request.auth.uid);
+      allow create: if isAuthenticated() && 
+                    request.resource.data.senderId == request.auth.uid &&
+                    request.resource.data.status == 'pending';
+      allow update: if isAuthenticated() && 
+                    ((resource.data.receiverId == request.auth.uid && request.resource.data.status in ['accepted', 'declined']) ||
+                     (resource.data.senderId == request.auth.uid && request.resource.data.status == 'cancelled'));
+      allow delete: if isAuthenticated() && 
+                    (resource.data.senderId == request.auth.uid || 
+                     resource.data.receiverId == request.auth.uid);
+    }
+
+    // 6. Matching preferences
+    match /matchingPreferences/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // 7. Chats collection (keyed by teamId for singular group chat per team)
+    match /chats/{teamId} {
+      // Chat members, team members, or team leader can read
+      allow read: if isAuthenticated() && 
+                  (request.auth.uid in resource.data.memberIds || 
+                   isTeamMember(teamId) || 
+                   isTeamLeader(teamId));
+      
+      // Authenticated user can create if they are in memberIds or are the team leader
+      allow create: if isAuthenticated() && 
+                    (('memberIds' in request.resource.data && request.auth.uid in request.resource.data.memberIds) || 
+                     isTeamLeader(teamId));
+      
+      // Chat members, team leader, or new members joining can update (e.g. preview text or memberIds roster)
+      allow update: if isAuthenticated() && 
+                    (request.auth.uid in resource.data.memberIds || 
+                     isTeamLeader(teamId) || 
+                     ('memberIds' in request.resource.data && request.auth.uid in request.resource.data.memberIds));
+      
+      // Only team leader can delete team chat
+      allow delete: if isTeamLeader(teamId);
+
+      // Subcollection: Real-time Chat Messages
+      match /messages/{messageId} {
+        // Members of the chat, team members, or team leader can read messages
+        allow read: if isAuthenticated() && 
+                    ((exists(/databases/$(database)/documents/chats/$(teamId)) && 
+                      request.auth.uid in get(/databases/$(database)/documents/chats/$(teamId)).data.memberIds) || 
+                     isTeamMember(teamId) || 
+                     isTeamLeader(teamId));
+
+        // Allowed if sender is a member, team leader, or system message; senderId must match auth.uid (or system)
+        allow create: if isAuthenticated() &&
+                      ((exists(/databases/$(database)/documents/chats/$(teamId)) && 
+                        request.auth.uid in get(/databases/$(database)/documents/chats/$(teamId)).data.memberIds) || 
+                       isTeamMember(teamId) || 
+                       isTeamLeader(teamId) || 
+                       request.resource.data.senderId == 'system') &&
+                      (request.resource.data.senderId == request.auth.uid || request.resource.data.senderId == 'system') &&
+                      request.resource.data.text is string &&
+                      request.resource.data.text.size() > 0 &&
+                      request.resource.data.text.size() <= 2000;
+
+        // Messages are immutable audit log; cannot be edited or deleted by clients
+        allow update, delete: if false; // immutable chat history
+      }
+    }
+  }
+}

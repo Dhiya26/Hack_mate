@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "invitations": {
+      ".read": "auth != null",
+      ".indexOn": ["receiverId", "senderId", "teamId", "status"],
+      "$invitationId": {
+        ".write": "auth != null && (!data.exists() && (newData.child('senderId').val() === auth.uid || newData.child('inviterId').val() === auth.uid) || data.exists() && (data.child('receiverId').val() === auth.uid || data.child('inviteeId').val() === auth.uid || data.child('senderId').val() === auth.uid || data.child('inviterId').val() === auth.uid))"
+      }
+    },
+    "teams": {
+      ".read": "auth != null",
+      "$teamId": {
+        ".write": "auth != null && (!data.exists() || data.child('members').child(auth.uid).exists() || newData.child('members').child(auth.uid).exists() || data.child('createdBy').val() === auth.uid || !data.child('createdBy').exists())"
+      }
+    },
+    "chats": {
+      ".read": "auth != null",
+      "$chatId": {
+        ".write": "auth != null && (!data.exists() || data.child('members').child(auth.uid).val() === true || newData.child('members').child(auth.uid).val() === true)",
+        "messages": {
+          ".read": "auth != null",
+          "$messageId": {
+            ".write": "auth != null"
+          }
+        }
+      }
+    },
+    "notifications": {
+      "$userId": {
+        ".read": "auth != null && auth.uid === $userId",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

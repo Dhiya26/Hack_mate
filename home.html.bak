@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackMate — Alone, You Imagine. Together, You Innovate.</title>
+  <meta name="description" content="Discover teammates who share your vision, complement your skills, and challenge what's possible with explainable 5-factor matching." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23121212'><rect width='24' height='24' rx='6' fill='%23121212'/><path d='M7 17V7l5 5-5 5zm5 0V7l5 5-5 5z' fill='%23E8593A'/></svg>" />
+
+  <!-- Google Fonts: Editorial Serif + Clean Modern Sans + Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Warm editorial background canvas matching Figma */
+      --bg-page: #F4EFE6;
+      --bg-page-subtle: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #FFFFFF;
+      
+      /* Dark Hero & Capsule Containers */
+      --bg-dark-island: #121212;
+      --bg-dark-island-elevated: #1C1C1C;
+      --bg-dark-card: #181818;
+      --bg-dark-subtle: #242424;
+
+      /* Typography Colors */
+      --text-main: #141413;
+      --text-secondary: #5E5B54;
+      --text-muted: #8E8A81;
+      --text-inverse: #FAF7F2;
+      --text-inverse-muted: #A3A099;
+
+      /* Brand Accents */
+      --accent-terracotta: #E8593A;
+      --accent-terracotta-hover: #D64A2B;
+      --accent-terracotta-subtle: #FDF1EE;
+      
+      --accent-sage: #386641;
+      --accent-sage-subtle: #EDF4ED;
+      --accent-amber: #D97706;
+      --accent-amber-subtle: #FEF3C7;
+
+      /* Borders & Hairlines */
+      --border-light: rgba(20, 20, 19, 0.08);
+      --border-light-strong: rgba(20, 20, 19, 0.16);
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 4px 14px rgba(20, 20, 19, 0.06), 0 1px 3px rgba(20, 20, 19, 0.03);
+      --shadow-lg: 0 12px 32px rgba(20, 20, 19, 0.09), 0 3px 8px rgba(20, 20, 19, 0.04);
+      --shadow-dark: 0 20px 45px rgba(0, 0, 0, 0.35);
+
+      /* Radii */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-pill: 9999px;
+
+      /* Fonts */
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --max-content-width: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      outline: none;
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .italic-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+    .font-mono { font-family: var(--font-mono); }
+
+    .container-custom {
+      width: 100%;
+      max-width: var(--max-content-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .pill-button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 8px rgba(232, 89, 58, 0.25);
+    }
+    .pill-button-primary:hover {
+      background-color: var(--accent-terracotta-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(232, 89, 58, 0.35);
+    }
+
+    .pill-button-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bg-dark-island);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border-dark);
+      transition: all 0.2s ease;
+    }
+    .pill-button-dark:hover {
+      background-color: var(--bg-dark-island-elevated);
+      transform: translateY(-1px);
+    }
+
+    .pill-button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--text-main);
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      font-size: 14px;
+      border: 1px solid var(--border-light-strong);
+      transition: all 0.2s ease;
+    }
+    .pill-button-outline:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--text-main);
+    }
+
+    .card-white {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-white:hover {
+      border-color: rgba(20, 20, 19, 0.14);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-dark {
+      background-color: var(--bg-dark-island);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-xl);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover {
+      color: var(--text-main);
+      background-color: rgba(20, 20, 19, 0.04);
+    }
+    .filter-pill.active {
+      background-color: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Persistent Floating Dock Matching Figma */
+    .floating-dock {
+      position: fixed;
+      left: 18px;
+      top: 96px;
+      z-index: 100;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(20, 20, 19, 0.08);
+      transition: all 0.25s ease;
+    }
+    .dock-accent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-terracotta);
+      margin: 2px auto 6px auto;
+    }
+    .dock-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #605D56;
+      background-color: transparent;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dock-btn:hover {
+      background-color: rgba(20, 20, 19, 0.06);
+      color: var(--text-main);
+      transform: scale(1.08);
+    }
+    .dock-btn.active {
+      background-color: var(--bg-dark-island) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .dock-btn.active:hover {
+      background-color: var(--bg-dark-island-elevated) !important;
+      color: #FFFFFF !important;
+    }
+    .dock-avatar-btn {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      transition: transform 0.2s ease;
+      width: 40px;
+      height: 40px;
+      position: relative;
+    }
+    .dock-avatar-btn:hover {
+      transform: scale(1.08);
+    }
+    .dock-avatar-btn img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .dock-avatar-btn.active img {
+      border-color: var(--accent-terracotta);
+      box-shadow: 0 0 0 2px var(--bg-dark-island);
+    }
+
+    @media (min-width: 901px) {
+      .container-custom {
+        padding-left: 88px; /* Clean breathing room for all pages so cards and content never collide with floating dock */
+      }
+      header .container-custom {
+        padding-left: 24px; /* Global top header aligns edge-to-edge */
+      }
+    }
+
+    @media (max-width: 900px) {
+      .floating-dock {
+        top: auto;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        padding: 6px 14px;
+        gap: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      }
+      .dock-accent-dot {
+        margin: auto 4px auto 2px;
+      }
+      .dock-avatar-btn {
+        margin-top: 0;
+        padding-top: 0;
+        margin-left: 4px;
+        padding-left: 8px;
+        border-top: none;
+        border-left: 1px solid var(--border-light);
+        width: 36px;
+        height: 36px;
+      }
+      .container-custom {
+        padding-bottom: 90px !important; /* Space for bottom dock on small screens */
+      }
+    }
+
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(18, 18, 18, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (max-width: 860px) {
+      .desktop-nav { display: none !important; }
+      .hero-top-grid { grid-template-columns: 1fr !important; min-height: auto !important; }
+      .hero-teamwork-backdrop {
+        width: 100% !important;
+        height: 100% !important;
+        opacity: 0.28 !important;
+      }
+      .hero-visual-stage {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header matching Figma -->
+  <header style="position: sticky; top: 0; z-index: 50; background-color: rgba(244, 239, 230, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(20, 20, 19, 0.08);">
+    <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between; height: 72px;">
+      
+      <!-- Brand Logo -->
+      <a href="javascript:void(0)" onclick="navigateTo('feed')" style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 36px; height: 36px; border-radius: 10px; background-color: var(--bg-dark-island); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">
+          <span style="color: #FFF; font-weight: 800; font-size: 16px; font-family: var(--font-mono);">H</span>
+        </div>
+        <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main);">
+          hackmate<span style="color: var(--accent-terracotta);">.</span>
+        </span>
+      </a>
+
+      <!-- Center: Pill Navigation Capsule -->
+      <nav class="desktop-nav" style="display: flex; align-items: center; background-color: var(--bg-dark-island); padding: 4px 6px; border-radius: var(--radius-pill); gap: 2px; box-shadow: var(--shadow-md);">
+        <button onclick="navigateTo('feed')" id="nav-feed" class="dock-nav-item active" style="padding: 7px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: #FFF; background-color: #242424;">Home</button>
+        <button onclick="navigateTo('discover')" id="nav-discover" class="dock-nav-item" style="padding: 7px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: #A9A59E;">Discover</button>
+        <button onclick="navigateTo('teams')" id="nav-teams" class="dock-nav-item" style="padding: 7px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: #A9A59E;">Teams</button>
+        <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="dock-nav-item" style="padding: 7px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: #A9A59E;">Dashboard</button>
+        <button onclick="navigateTo('about')" id="nav-about" class="dock-nav-item" style="padding: 7px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: #A9A59E;">About</button>
+      </nav>
+
+      <!-- Right User Actions -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button onclick="openCreateTeamModal()" class="pill-button-primary" style="font-size: 13px; padding: 8px 16px;">
+          <span>+ New Project</span>
+        </button>
+
+        <!-- Notification Bell -->
+        <button onclick="navigateTo('notifications')" style="width: 38px; height: 38px; border-radius: 50%; background-color: #FFF; border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; position: relative;" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span id="unreadBadge" style="position: absolute; top: -2px; right: -2px; background-color: var(--accent-terracotta); color: #FFF; font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF;">2</span>
+        </button>
+
+        <!-- User Avatar -->
+        <button onclick="navigateTo('profile')" style="display: flex; align-items: center; padding: 2px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); background: #FFF;">
+          <img id="headerUserAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" />
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main style="flex: 1; position: relative;">
+
+    <!-- Persistent Left Floating Dock matching Figma (Present across ALL pages: Home, Discover, Teams, Dashboard, Applications, etc.) -->
+    <aside class="floating-dock" id="globalFloatingDock" aria-label="Persistent Navigation">
+      <div class="dock-accent-dot"></div>
+      <button onclick="navigateTo('feed')" id="dock-btn-feed" class="dock-btn active" title="Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </button>
+      <button onclick="navigateTo('discover')" id="dock-btn-discover" class="dock-btn" title="Discover Students">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+      </button>
+      <button onclick="navigateTo('teams')" id="dock-btn-teams" class="dock-btn" title="Browse Teams">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      </button>
+      <button onclick="navigateTo('dashboard')" id="dock-btn-dashboard" class="dock-btn" title="Dashboard & Applications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      </button>
+      <button onclick="navigateTo('notifications')" id="dock-btn-notifications" class="dock-btn" title="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span id="dockUnreadDot" style="position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background-color: var(--accent-terracotta);"></span>
+      </button>
+      <button onclick="navigateTo('profile')" id="dock-btn-profile" class="dock-avatar-btn" title="My Profile">
+        <img id="dockUserAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Avatar" />
+      </button>
+    </aside>
+
+    <!-- ================================================================= -->
+    <!-- 1. FEED VIEW (Faithful Figma Frame Reproduction)                  -->
+    <!-- ================================================================= -->
+    <div id="feedView" class="view-section active">
+      <div class="container-custom" style="padding-top: 24px; padding-bottom: 80px;">
+        
+        <!-- HERO ISLAND -->
+        <section class="card-dark" style="position: relative; overflow: hidden; padding: 56px 48px; margin-bottom: 48px; border-radius: var(--radius-xl); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); background-color: #111111;">
+          <!-- Subtle Ambient Glow -->
+          <div style="position: absolute; top: -80px; right: -80px; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 89, 58, 0.08) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: 1;"></div>
+
+          <!-- Seamless Cinematic Teamwork Image Integration (Hands emerging into #111111) -->
+          <div class="hero-teamwork-backdrop" aria-hidden="true" style="
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 58%;
+            height: 84%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+          ">
+            <img 
+              src="images/teamwork.png" 
+              alt="HackMate Teamwork" 
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 30%;
+                filter: contrast(120%) brightness(95%);
+                transform: scale(1.04);
+              " 
+            />
+            
+            <!-- Multi-Layer Edge Dissolve Gradients into #111111 -->
+            <div style="position: absolute; inset: 0; background: linear-gradient(to right, #111111 0%, #111111 14%, rgba(17, 17, 17, 0.95) 28%, rgba(17, 17, 17, 0.55) 55%, rgba(17, 17, 17, 0.15) 80%, rgba(17, 17, 17, 0.02) 100%);"></div>
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, #111111 0%, rgba(17, 17, 17, 0.95) 18%, rgba(17, 17, 17, 0.45) 45%, transparent 75%);"></div>
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, #111111 0%, rgba(17, 17, 17, 0.75) 10%, transparent 35%);"></div>
+            <div style="position: absolute; inset: 0; background: linear-gradient(to left, #111111 0%, rgba(17, 17, 17, 0.5) 8%, transparent 28%);"></div>
+            <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 65% at 60% 40%, transparent 30%, rgba(17, 17, 17, 0.45) 65%, #111111 100%);"></div>
+          </div>
+
+          <!-- Upper Hero Grid -->
+          <div class="hero-top-grid" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; min-height: 380px; margin-bottom: 52px; position: relative; z-index: 2;">
+            <div style="max-width: 530px; position: relative; z-index: 2;">
+              <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #A9A59E; margin-bottom: 18px;">
+                <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-terracotta);"></span>
+                <span>Next-Gen Teammate Intelligence Platform</span>
+              </div>
+
+              <h1 style="font-size: clamp(38px, 4.8vw, 60px); line-height: 1.1; letter-spacing: -1.2px; font-weight: 400; color: #FAF7F2; margin-bottom: 22px;">
+                <span class="font-serif" style="display: block;">Alone, You Imagine.</span>
+                <span class="italic-serif" style="color: #E8E5DD; display: block; margin-top: 6px;">Together, You Innovate.</span>
+              </h1>
+
+              <p style="font-size: clamp(15px, 1.6vw, 17px); line-height: 1.65; color: #C4BFB5; max-width: 490px; margin-bottom: 32px; font-weight: 400;">
+                Discover teammates who share your vision, complement your skills, and challenge what's possible.
+              </p>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+                <button onclick="navigateTo('discover')" class="pill-button-primary" style="padding: 12px 26px; font-size: 14px;">
+                  <span>Explore Teammates →</span>
+                </button>
+                <button onclick="navigateTo('teams')" style="display: inline-flex; align-items: center; gap: 8px; color: #FAF7F2; padding: 11px 24px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05); transition: all 0.2s ease; cursor: pointer;">
+                  <span>Browse Teams</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Visual Stage: Open view letting the joined hands shine -->
+            <div class="hero-visual-stage" style="position: relative; height: 360px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-end; pointer-events: none;">
+              <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(17, 17, 17, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-terracotta);"></span>
+                <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #FAF7F2;">Active Innovation Sprints</span>
+                <span style="background: rgba(255, 255, 255, 0.15); padding: 2px 7px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 700; color: #FFF; margin-left: 4px;">Live</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Hero 3 Highlight Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <!-- Card 1 -->
+            <div style="background-color: #181818; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.1); padding: 16px; display: flex; align-items: center; gap: 16px;">
+              <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&q=80&w=200" alt="Prism" style="width: 74px; height: 74px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.15);" />
+              <div>
+                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-terracotta); font-weight: 700;">Curated Sprint</div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFF; margin-top: 2px;">Prism Engine Architecture</div>
+                <div style="font-size: 11px; color: #8E8A81; margin-top: 2px;">Stanford University • 2 Spots Open</div>
+              </div>
+            </div>
+
+            <!-- Card 2: White Stat Card -->
+            <div style="background-color: #FFFFFF; border-radius: var(--radius-lg); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; color: var(--text-main); box-shadow: var(--shadow-md);">
+              <div style="text-align: center;">
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">350+</div>
+                <div style="font-size: 11px; color: var(--text-secondary); font-weight: 500;">Hackathons</div>
+              </div>
+              <div style="width: 1px; height: 28px; background-color: var(--border-light);"></div>
+              <div style="text-align: center;">
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">12k+</div>
+                <div style="font-size: 11px; color: var(--text-secondary); font-weight: 500;">Active Students</div>
+              </div>
+              <div style="width: 1px; height: 28px; background-color: var(--border-light);"></div>
+              <div style="text-align: center;">
+                <div style="font-size: 22px; font-weight: 800; color: var(--accent-sage); letter-spacing: -0.5px;">97%</div>
+                <div style="font-size: 11px; color: var(--text-secondary); font-weight: 500;">Match Rate</div>
+              </div>
+            </div>
+
+            <!-- Card 3: Teammate Match Card -->
+            <div style="background-color: #181818; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.1); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent-terracotta); font-weight: 700;">
+                  <span>★ INTELLIGENT MATCHING</span>
+                </div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFF; margin-top: 2px;">Find Your Ideal Teammate</div>
+                <div style="font-size: 11px; color: #8E8A81; margin-top: 2px;">Skills, interests & schedule overlap</div>
+              </div>
+              <button onclick="navigateTo('discover')" style="width: 36px; height: 36px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: #FFF;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: CURATED ACTIVE PROJECTS -->
+        <section style="margin-bottom: 64px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px;">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-terracotta); font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-terracotta);"></span>
+                <span>LIVE SPRINT / CURATED TEAMS</span>
+              </div>
+              <h2 class="font-serif" style="font-size: 32px; font-weight: 500; color: var(--text-main); margin-top: 4px; letter-spacing: -0.5px;">
+                Curated Active Projects
+              </h2>
+            </div>
+
+            <!-- Track Filter Pills -->
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button onclick="filterFeedTrack('All Tracks', this)" class="filter-pill active">All Tracks</button>
+              <button onclick="filterFeedTrack('AI & Machine Learning', this)" class="filter-pill">AI & Machine Learning</button>
+              <button onclick="filterFeedTrack('Web Development', this)" class="filter-pill">Web Development</button>
+              <button onclick="filterFeedTrack('IoT & Embedded Systems', this)" class="filter-pill">IoT & Embedded Systems</button>
+            </div>
+          </div>
+
+          <div id="feedProjectsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div style="text-align: center; margin-top: 32px;">
+            <button onclick="navigateTo('teams')" class="pill-button-outline">
+              <span>View All Active Teams</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION: HACKATHON CALENDAR -->
+        <section style="margin-bottom: 64px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px;">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-terracotta); font-weight: 700;">
+                UPCOMING COMPETITIONS
+              </div>
+              <h2 class="font-serif" style="font-size: 32px; font-weight: 500; color: var(--text-main); margin-top: 4px; letter-spacing: -0.5px;">
+                Hackathon Calendar & Sprints
+              </h2>
+            </div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">
+              LIST YOUR EVENT • VIEW FULL CALENDAR
+            </div>
+          </div>
+
+          <div id="feedHackathonsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- BOTTOM DARK CTA BANNER -->
+        <section style="background-color: var(--bg-dark-island); border-radius: var(--radius-xl); padding: 48px 44px; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid var(--border-dark); box-shadow: var(--shadow-dark);">
+          <div style="max-width: 580px;">
+            <h2 class="font-serif" style="font-size: 34px; font-weight: 400; color: #FAF7F2; line-height: 1.2;">
+              Build something that matters <br />
+              <span class="italic-serif">this weekend.</span>
+            </h2>
+            <p style="font-size: 14px; color: #A9A59E; margin-top: 12px; line-height: 1.6;">
+              Join thousands of college innovators discovering their next project, hackathon sprint, and ideal co-founders on HackMate.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <button onclick="openCreateTeamModal()" class="pill-button-primary" style="padding: 12px 26px;">
+              <span>Post a Project</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button onclick="navigateTo('discover')" style="display: inline-flex; align-items: center; gap: 8px; color: #FFF; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.05);">
+              <span>Find a Team</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 2. DISCOVER STUDENTS VIEW                                         -->
+    <!-- ================================================================= -->
+    <div id="discoverView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px;">
+        <div style="margin-bottom: 28px;">
+          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-terracotta); font-weight: 700;">
+            TALENT DIRECTORY & SQUAD SEARCH
+          </div>
+          <h1 class="font-serif" style="font-size: 36px; font-weight: 500; color: var(--text-main); margin-top: 4px;">
+            Discover Teammates
+          </h1>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">
+            Find students with complementary technical skills and matching sprint availability.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="card-white" style="padding: 20px; border-radius: var(--radius-lg); margin-bottom: 28px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; gap: 12px;">
+            <input type="text" id="studentSearchInput" oninput="renderStudentsGrid()" placeholder="Search by name, skill (React, ESP32, PyTorch), department, or college..." style="flex: 1; padding: 10px 18px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); font-size: 13px; background: var(--bg-page-subtle);" />
+            <select id="studentSortSelect" onchange="renderStudentsGrid()" style="padding: 10px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); font-size: 13px; background: #FFF; font-weight: 600;">
+              <option value="match">Sort by Match %</option>
+              <option value="experience">Sort by Hackathons</option>
+              <option value="name">Alphabetical</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-light);">
+            <div>
+              <label style="display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">DEPARTMENT</label>
+              <select id="studentDeptFilter" onchange="renderStudentsGrid()" style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-light); font-size: 12px; background: #FFF;">
+                <option value="All">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electrical Engineering & CS">Electrical Engineering & CS</option>
+                <option value="Robotics & Mechatronics">Robotics & Mechatronics</option>
+                <option value="Human-Computer Interaction">Human-Computer Interaction</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">PREFERRED ROLE</label>
+              <select id="studentRoleFilter" onchange="renderStudentsGrid()" style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-light); font-size: 12px; background: #FFF;">
+                <option value="All">All Roles</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="Embedded Systems Engineer">Embedded Systems Engineer</option>
+                <option value="UI/UX Designer">UI/UX Designer</option>
+              </select>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">
+                <span>MIN MATCH SCORE</span>
+                <span id="minScoreLabel" style="color: var(--accent-terracotta);">0%</span>
+              </div>
+              <input type="range" id="minScoreSlider" min="0" max="95" step="5" value="0" oninput="document.getElementById('minScoreLabel').innerText = this.value + '%'; renderStudentsGrid();" style="width: 100%;" />
+            </div>
+          </div>
+        </div>
+
+        <div id="studentsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 3. BROWSE TEAMS VIEW                                              -->
+    <!-- ================================================================= -->
+    <div id="teamsView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-terracotta); font-weight: 700;">
+              ACTIVE SQUADS & REPOSITORIES
+            </div>
+            <h1 class="font-serif" style="font-size: 36px; font-weight: 500; color: var(--text-main); margin-top: 4px;">
+              Browse Teams
+            </h1>
+          </div>
+          <button onclick="openCreateTeamModal()" class="pill-button-primary">
+            + Post a Team
+          </button>
+        </div>
+
+        <div class="card-white" style="padding: 16px 20px; border-radius: var(--radius-lg); margin-bottom: 28px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <input type="text" id="teamSearchInput" oninput="renderTeamsGrid()" placeholder="Search teams by project name, description, or required skill..." style="flex: 1; padding: 10px 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); font-size: 13px; background: var(--bg-page-subtle);" />
+          <select id="teamCategorySelect" onchange="renderTeamsGrid()" style="padding: 10px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); font-size: 13px; background: #FFF;">
+            <option value="All">All Categories</option>
+            <option value="AI & Machine Learning">AI & Machine Learning</option>
+            <option value="Web Development">Web Development</option>
+            <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+          </select>
+        </div>
+
+        <div id="teamsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 4. TEAM DETAIL VIEW                                               -->
+    <!-- ================================================================= -->
+    <div id="teamDetailView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px;" id="teamDetailContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 5. STUDENT PROFILE VIEW                                           -->
+    <!-- ================================================================= -->
+    <div id="studentProfileView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px;" id="studentProfileContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 6. DASHBOARD VIEW                                                 -->
+    <!-- ================================================================= -->
+    <div id="dashboardView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px;" id="dashboardContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 7. APPLICATIONS VIEW                                              -->
+    <!-- ================================================================= -->
+    <div id="applicationsView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px; max-width: 860px;" id="applicationsContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 8. NOTIFICATIONS VIEW                                             -->
+    <!-- ================================================================= -->
+    <div id="notificationsView" class="view-section">
+      <div class="container-custom" style="padding-top: 32px; padding-bottom: 80px; max-width: 780px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-terracotta); font-weight: 700;">
+              COMMUNICATION DISPATCH
+            </div>
+            <h1 class="font-serif" style="font-size: 32px; font-weight: 500; color: var(--text-main); margin-top: 4px;">
+              Notifications
+            </h1>
+          </div>
+          <button onclick="markAllNotificationsRead()" class="pill-button-outline" style="font-size: 12px; padding: 6px 14px;">
+            Mark all read
+          </button>
+        </div>
+
+        <div id="notificationsList" style="display: flex; flexDirection: column; gap: 10px;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- 9. ABOUT / TRANSPARENCY VIEW                                      -->
+    <!-- ================================================================= -->
+    <div id="aboutView" class="view-section">
+      <div class="container-custom" style="padding-top: 36px; padding-bottom: 80px; max-width: 880px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-terracotta); font-weight: 700; margin-bottom: 8px;">
+            ALGORITHMIC TRANSPARENCY
+          </div>
+          <h1 class="font-serif" style="font-size: 42px; font-weight: 500; color: var(--text-main);">
+            Spaces That Inspire Innovation
+          </h1>
+          <p style="font-size: 15px; color: var(--text-secondary); max-width: 580px; margin: 8px auto 0 auto; line-height: 1.6;">
+            HackMate is engineered to solve the hardest part of student competitions: building balanced, high-trust, complementary squads.
+          </p>
+        </div>
+
+        <div class="card-dark" style="padding: 36px; border-radius: var(--radius-xl); margin-bottom: 40px;">
+          <h2 style="font-size: 20px; font-weight: 800; color: #FAF7F2; margin-bottom: 12px;">
+            The Explainable 5-Factor Matching Formula
+          </h2>
+          <p style="font-size: 14px; color: #A9A59E; line-height: 1.6; margin-bottom: 24px;">
+            Compatibility percentages are calculated using an auditable, deterministic scoring engine:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="background: #1E1E1E; padding: 14px 18px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #FFF; font-size: 14px;">1. Complementary Technical Skills</strong>
+                <p style="color: #8E8A81; font-size: 12px; margin-top: 2px;">Rewards technical depth that broadens team capabilities rather than redundant clones.</p>
+              </div>
+              <span style="color: var(--accent-terracotta); font-weight: 800; font-size: 14px;">30%</span>
+            </div>
+            <div style="background: #1E1E1E; padding: 14px 18px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #FFF; font-size: 14px;">2. Shared Project Interests</strong>
+                <p style="color: #8E8A81; font-size: 12px; margin-top: 2px;">Aligns student domain passion (AI/ML, IoT, Web Dev, Robotics, Healthcare Tech).</p>
+              </div>
+              <span style="color: var(--accent-terracotta); font-weight: 800; font-size: 14px;">25%</span>
+            </div>
+            <div style="background: #1E1E1E; padding: 14px 18px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #FFF; font-size: 14px;">3. Preferred Role Compatibility</strong>
+                <p style="color: #8E8A81; font-size: 12px; margin-top: 2px;">Verifies whether student matches an open position (Frontend, ML, Hardware, UI/UX).</p>
+              </div>
+              <span style="color: var(--accent-terracotta); font-weight: 800; font-size: 14px;">20%</span>
+            </div>
+            <div style="background: #1E1E1E; padding: 14px 18px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #FFF; font-size: 14px;">4. Availability Compatibility</strong>
+                <p style="color: #8E8A81; font-size: 12px; margin-top: 2px;">Compares weekly committed hours and active status to eliminate ghosting.</p>
+              </div>
+              <span style="color: var(--accent-terracotta); font-weight: 800; font-size: 14px;">15%</span>
+            </div>
+            <div style="background: #1E1E1E; padding: 14px 18px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #FFF; font-size: 14px;">5. Relevant Experience</strong>
+                <p style="color: #8E8A81; font-size: 12px; margin-top: 2px;">Takes into account past hackathons and project history while warmly welcoming beginners.</p>
+              </div>
+              <span style="color: var(--accent-terracotta); font-weight: 800; font-size: 14px;">10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer style="background-color: var(--bg-page); border-top: 1px solid var(--border-light); padding: 48px 0 36px 0; margin-top: auto;">
+    <div class="container-custom">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border-light);">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 26px; height: 26px; border-radius: 8px; background-color: var(--bg-dark-island); display: flex; align-items: center; justify-content: center; color: #FFF; font-weight: 800; font-size: 12px;">H</div>
+            <span style="font-size: 18px; font-weight: 800;">hackmate<span style="color: var(--accent-terracotta);">.</span></span>
+          </div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 6px; max-width: 320px;">
+            The explainable student teammate matching platform for hackathons, engineering competitions, and innovative projects.
+          </p>
+        </div>
+        <div style="display: flex; gap: 28px; font-size: 13px; font-weight: 600; color: var(--text-secondary);">
+          <a href="javascript:void(0)" onclick="navigateTo('discover')">Discover Students</a>
+          <a href="javascript:void(0)" onclick="navigateTo('teams')">Active Teams</a>
+          <a href="javascript:void(0)" onclick="navigateTo('dashboard')">Dashboard</a>
+          <a href="javascript:void(0)" onclick="navigateTo('about')">Algorithm</a>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); padding-top: 20px; flex-wrap: wrap; gap: 10px;">
+        <span>© 2026 HackMate Inc. All rights reserved. Built with Firebase & Figma tokens.</span>
+        <span>Stanford • UC Berkeley • MIT • CMU • Georgia Tech</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================= -->
+  <!-- MODALS                                                            -->
+  <!-- ================================================================= -->
+
+  <!-- 1. Explainable Match Modal ("Why this match?") -->
+  <div id="whyMatchModal" class="modal-backdrop" onclick="closeModal('whyMatchModal')">
+    <div class="card-white" style="width: 100%; max-width: 520px; padding: 28px; border-radius: var(--radius-xl); position: relative; max-height: 90vh; overflow-y: auto;" onclick="event.stopPropagation()">
+      <button onclick="closeModal('whyMatchModal')" style="position: absolute; top: 20px; right: 20px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-page); display: flex; align-items: center; justify-content: center; font-weight: bold;">✕</button>
+      
+      <div style="font-size: 11px; text-transform: uppercase; color: var(--accent-terracotta); font-weight: 700; letter-spacing: 0.08em;">
+        EXPLAINABLE COMPATIBILITY
+      </div>
+      <h3 id="modalTargetName" style="font-size: 20px; font-weight: 800; color: var(--text-main); margin-top: 2px; margin-bottom: 16px;">
+        Why this match?
+      </h3>
+
+      <div style="background-color: var(--bg-dark-island); color: #FFF; border-radius: var(--radius-md); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+          <div style="font-size: 11px; color: #A9A59E;">Deterministic Match Score</div>
+          <div id="modalScoreDisplay" style="font-size: 34px; font-weight: 800; color: #FFF;">92%</div>
+        </div>
+        <div style="font-size: 11px; color: #E0DDD5; max-width: 260px; text-align: right;">
+          Auditable 5-factor model. Zero black-box predictions.
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h4 style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">Key Match Factors</h4>
+        <div id="modalExplanationsList" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h4 style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">Weight Breakdown</h4>
+        <div id="modalFactorBars" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <button onclick="closeModal('whyMatchModal')" class="pill-button-dark" style="width: 100%;">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Apply to Team Modal -->
+  <div id="applyModal" class="modal-backdrop" onclick="closeModal('applyModal')">
+    <div class="card-white" style="width: 100%; max-width: 480px; padding: 28px; border-radius: var(--radius-xl); position: relative;" onclick="event.stopPropagation()">
+      <button onclick="closeModal('applyModal')" style="position: absolute; top: 20px; right: 20px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-page); display: flex; align-items: center; justify-content: center; font-weight: bold;">✕</button>
+      
+      <div style="font-size: 11px; text-transform: uppercase; color: var(--accent-terracotta); font-weight: 700;">JOIN SQUAD</div>
+      <h3 id="applyModalTeamName" style="font-size: 20px; font-weight: 800; margin-top: 2px; margin-bottom: 14px;">Apply to Team</h3>
+
+      <div style="background: var(--bg-page-subtle); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 12px; font-weight: 600;">Your Compatibility</span>
+        <span id="applyModalMatchScore" style="font-size: 16px; font-weight: 800; color: var(--accent-sage);">94% Match</span>
+      </div>
+
+      <form onsubmit="handleApplySubmit(event)" style="display: flex; flex-direction: column; gap: 14px;">
+        <input type="hidden" id="applyTeamId" />
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Select Role</label>
+          <select id="applyRoleSelect" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px; background: #FFF;">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Message to Team Leader</label>
+          <textarea id="applyMessageInput" rows="3" placeholder="Briefly mention relevant projects or tools you've worked with..." style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px; resize: none;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+          <button type="button" onclick="closeModal('applyModal')" class="pill-button-outline">Cancel</button>
+          <button type="submit" class="pill-button-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Create Team Modal -->
+  <div id="createTeamModal" class="modal-backdrop" onclick="closeModal('createTeamModal')">
+    <div class="card-white" style="width: 100%; max-width: 580px; padding: 28px; border-radius: var(--radius-xl); position: relative; max-height: 90vh; overflow-y: auto;" onclick="event.stopPropagation()">
+      <button onclick="closeModal('createTeamModal')" style="position: absolute; top: 20px; right: 20px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-page); display: flex; align-items: center; justify-content: center; font-weight: bold;">✕</button>
+      
+      <div style="font-size: 11px; text-transform: uppercase; color: var(--accent-terracotta); font-weight: 700;">NEW REPOSITORY SQUAD</div>
+      <h3 style="font-size: 22px; font-weight: 800; margin-top: 2px; margin-bottom: 16px;">Post a Project Team</h3>
+
+      <form onsubmit="handleCreateTeamSubmit(event)" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Team Name *</label>
+            <input type="text" id="newTeamName" required placeholder="e.g. Prism Engine" style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px;" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Project Category *</label>
+            <select id="newTeamCategory" style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px; background: #FFF;">
+              <option value="AI & Machine Learning">AI & Machine Learning</option>
+              <option value="Web Development">Web Development</option>
+              <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+              <option value="Robotics">Robotics</option>
+              <option value="Healthcare Technology">Healthcare Technology</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Project Title *</label>
+          <input type="text" id="newProjectTitle" required placeholder="e.g. High-Frequency Distributed Agentic IDE" style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px;" />
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Description *</label>
+          <textarea id="newTeamDesc" rows="3" required placeholder="Explain your project goals and architecture..." style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px; resize: none;"></textarea>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Required Skills (comma separated)</label>
+          <input type="text" id="newTeamSkills" placeholder="e.g. React, TypeScript, PyTorch, FastAPI" value="React, TypeScript, FastAPI" style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px;" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Open Role Title</label>
+            <input type="text" id="newTeamOpenRole" placeholder="e.g. AI/ML Systems Engineer" value="AI/ML Systems Engineer" style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px;" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px;">Max Team Size</label>
+            <select id="newTeamSizeLimit" style="width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 13px; background: #FFF;">
+              <option value="3">3 Members</option>
+              <option value="4" selected>4 Members</option>
+              <option value="5">5 Members</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button type="button" onclick="closeModal('createTeamModal')" class="pill-button-outline">Cancel</button>
+          <button type="submit" class="pill-button-primary">Launch Squad</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- JAVASCRIPT: DATA STORE, DETERMINISTIC MATCHING & LOGIC            -->
+  <!-- ================================================================= -->
+  <script>
+    // 1. DATA STATE
+    const STUDENTS = [
+      {
+        uid: 'student-alex',
+        fullName: 'Alex Rivera',
+        email: 'alex.rivera@stanford.edu',
+        collegeName: 'Stanford University',
+        department: 'Computer Science',
+        academicYear: '3rd Year',
+        bio: 'Passionate about distributed systems, React architectures, and high-performance developer tooling. Built 2 hackathon winners.',
+        avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400',
+        skills: [
+          { name: 'React', level: 'Expert' },
+          { name: 'TypeScript', level: 'Advanced' },
+          { name: 'Node.js', level: 'Advanced' },
+          { name: 'FastAPI', level: 'Intermediate' }
+        ],
+        interests: ['Web Development', 'AI & Machine Learning', 'Developer Tools'],
+        preferredRoles: ['Frontend Developer', 'Full-Stack Developer'],
+        availability: { hoursPerWeek: 20, status: 'Looking for Team' },
+        projects: [
+          { title: 'Prism Engine UI', description: 'Real-time collaborative canvas for low-latency synchronization.', role: 'Lead Frontend Engineer' }
+        ],
+        hackathons: 4,
+        wins: 2
+      },
+      {
+        uid: 'student-priya',
+        fullName: 'Priya Sharma',
+        email: 'priya.s@berkeley.edu',
+        collegeName: 'UC Berkeley',
+        department: 'Electrical Engineering & CS',
+        academicYear: '4th Year',
+        bio: 'Deep learning researcher specializing in multimodal agents, transformer fine-tuning, and edge inference. Seeking frontend/hardware partners.',
+        avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400',
+        skills: [
+          { name: 'Python', level: 'Expert' },
+          { name: 'PyTorch', level: 'Advanced' },
+          { name: 'Machine Learning', level: 'Expert' },
+          { name: 'FastAPI', level: 'Advanced' }
+        ],
+        interests: ['AI & Machine Learning', 'Healthcare Technology', 'Robotics'],
+        preferredRoles: ['AI/ML Engineer', 'Backend Developer'],
+        availability: { hoursPerWeek: 18, status: 'Looking for Team' },
+        projects: [
+          { title: 'NeuroVision Agent', description: 'Few-shot medical scan classifier running in quantized edge containers.', role: 'ML Scientist' }
+        ],
+        hackathons: 3,
+        wins: 1
+      },
+      {
+        uid: 'student-david',
+        fullName: 'David Kim',
+        email: 'dkim@mit.edu',
+        collegeName: 'MIT',
+        department: 'Robotics & Mechatronics',
+        academicYear: '2nd Year',
+        bio: 'Hardware hacker and embedded firmware enthusiast. Love prototyping on ESP32, STM32, and robotic arms.',
+        avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400',
+        skills: [
+          { name: 'C and C++', level: 'Advanced' },
+          { name: 'ESP32', level: 'Expert' },
+          { name: 'Embedded Systems', level: 'Advanced' },
+          { name: 'IoT', level: 'Advanced' }
+        ],
+        interests: ['IoT & Embedded Systems', 'Robotics', 'Sustainability'],
+        preferredRoles: ['Embedded Systems Engineer', 'Hardware Engineer'],
+        availability: { hoursPerWeek: 15, status: 'Looking for Team' },
+        projects: [
+          { title: 'OmniTrace Sensor Mesh', description: 'LoRaWAN distributed environmental sensor nodes.', role: 'Firmware Lead' }
+        ],
+        hackathons: 2,
+        wins: 0
+      },
+      {
+        uid: 'student-sarah',
+        fullName: 'Sarah Chen',
+        email: 'sarah.c@cmu.edu',
+        collegeName: 'Carnegie Mellon University',
+        department: 'Human-Computer Interaction',
+        academicYear: '3rd Year',
+        bio: 'Product designer obsessed with minimalist ergonomics, micro-interactions, Figma design tokens, and accessible web standards.',
+        avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400',
+        skills: [
+          { name: 'UI/UX Design', level: 'Expert' },
+          { name: 'Figma', level: 'Expert' },
+          { name: 'Design Systems', level: 'Expert' },
+          { name: 'HTML & CSS', level: 'Advanced' }
+        ],
+        interests: ['UI/UX Design', 'Web Development', 'FinTech'],
+        preferredRoles: ['UI/UX Designer', 'Frontend Developer'],
+        availability: { hoursPerWeek: 16, status: 'Looking for Team' },
+        projects: [
+          { title: 'Loom UI System', description: 'Accessible token-first React component library.', role: 'Principal Designer' }
+        ],
+        hackathons: 5,
+        wins: 3
+      }
+    ];
+
+    let TEAMS = [
+      {
+        id: 'team-prism-engine',
+        name: 'Prism Engine',
+        projectTitle: 'Prism Engine: High-Frequency Agentic IDE',
+        description: 'Next-gen distributed workspace for high-speed AI agent loops, real-time code telemetry, and collaborative canvas sync.',
+        category: 'AI & Machine Learning',
+        hackathonName: 'Global Agent Hack 2025',
+        createdBy: 'student-alex',
+        creatorName: 'Alex Rivera',
+        collegeName: 'Stanford University',
+        memberCount: 2,
+        teamSizeLimit: 4,
+        requiredSkills: ['Python', 'FastAPI', 'PyTorch', 'React', 'TypeScript'],
+        openRoles: [
+          { id: 'r1', title: 'AI/ML Systems Engineer', description: 'Optimize LLM agent loops and embeddings.', status: 'open' },
+          { id: 'r2', title: 'Product & Visual Designer', description: 'Design tokens and dark UI ergonomics.', status: 'open' }
+        ],
+        members: [
+          { userId: 'student-alex', fullName: 'Alex Rivera', role: 'Frontend Architect', isLeader: true, avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100' }
+        ]
+      },
+      {
+        id: 'team-omnitrace',
+        name: 'OmniTrace',
+        projectTitle: 'OmniTrace: Autonomous Drone Wildfire Swarm',
+        description: 'Hardware-accelerated edge AI on drones paired with thermal sensor mesh to detect early-stage wildfire flareups.',
+        category: 'IoT & Embedded Systems',
+        hackathonName: 'ETHGlobal London 25',
+        createdBy: 'student-david',
+        creatorName: 'David Kim',
+        collegeName: 'MIT',
+        memberCount: 1,
+        teamSizeLimit: 4,
+        requiredSkills: ['ESP32', 'C and C++', 'Embedded Systems', 'Computer Vision'],
+        openRoles: [
+          { id: 'r3', title: 'Computer Vision Engineer', description: 'Process infrared drone frames.', status: 'open' },
+          { id: 'r4', title: 'Incident Command UI Lead', description: 'Build dashboard for live telemetry.', status: 'open' }
+        ],
+        members: [
+          { userId: 'student-david', fullName: 'David Kim', role: 'Firmware Lead', isLeader: true, avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100' }
+        ]
+      },
+      {
+        id: 'team-loom-ui',
+        name: 'Loom UI',
+        projectTitle: 'Loom UI: Zero-Runtime Accessible Design Canvas',
+        description: 'Generative design workspace mapping Figma tokens to production-ready components with zero style drift.',
+        category: 'Web Development',
+        hackathonName: 'Open Knowledge Summit Sprint',
+        createdBy: 'student-sarah',
+        creatorName: 'Sarah Chen',
+        collegeName: 'Carnegie Mellon University',
+        memberCount: 1,
+        teamSizeLimit: 3,
+        requiredSkills: ['UI/UX Design', 'React', 'TypeScript', 'Design Systems'],
+        openRoles: [
+          { id: 'r5', title: 'Full-Stack React Engineer', description: 'Convert AST code trees and export pipelines.', status: 'open' }
+        ],
+        members: [
+          { userId: 'student-sarah', fullName: 'Sarah Chen', role: 'Lead Design Systems', isLeader: true, avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=100' }
+        ]
+      }
+    ];
+
+    const HACKATHONS = [
+      {
+        id: 'h1',
+        title: 'Global Agent Hack 2025',
+        organizer: 'AI Innovation Foundation',
+        statusBadge: 'OPENS IN 12 HRS',
+        badgeBg: 'var(--accent-terracotta-subtle)',
+        badgeColor: 'var(--accent-terracotta)',
+        prizePool: '$150,000 USD',
+        teamCount: 120,
+        tags: ['Autonomous Agents', 'Reasoning Models', 'Tool Use'],
+        description: '48-hour global sprint building next-generation agent workflows and multi-modal assistants.'
+      },
+      {
+        id: 'h2',
+        title: 'Open Knowledge Summit Sprint',
+        organizer: 'Decentralized Science Guild',
+        statusBadge: 'REGISTRATION OPEN',
+        badgeBg: 'var(--accent-sage-subtle)',
+        badgeColor: 'var(--accent-sage)',
+        prizePool: '$75,000 USD',
+        teamCount: 64,
+        tags: ['DeSci', 'Open Source', 'Scientific Literature'],
+        description: 'Accelerate collaborative peer review, academic knowledge graphs, and open science.'
+      },
+      {
+        id: 'h3',
+        title: 'ETHGlobal London 25',
+        organizer: 'ETHGlobal',
+        statusBadge: 'STARTS IN 5 DAYS',
+        badgeBg: '#FEF3C7',
+        badgeColor: '#B45309',
+        prizePool: '$250,000 USD',
+        teamCount: 190,
+        tags: ['Web3', 'Zero-Knowledge', 'Smart Contracts'],
+        description: 'Europe premier hackathon uniting developers building verifiable applications.'
+      }
+    ];
+
+    let currentStudentId = 'student-alex';
+    let userApplications = [
+      { id: 'app1', teamId: 'team-omnitrace', teamName: 'OmniTrace', roleTitle: 'Incident Command UI Lead', status: 'pending', date: '2026-10-18', message: 'Excited to build the telemetry map.' }
+    ];
+    let userInvitations = [
+      { id: 'inv1', teamId: 'team-loom-ui', teamName: 'Loom UI', roleTitle: 'Full-Stack React Engineer', inviterName: 'Sarah Chen', status: 'pending' }
+    ];
+    let userNotifications = [
+      { id: 'n1', title: 'Application Update', message: 'Your application to OmniTrace is under review by David Kim.', isRead: false, time: '2 hrs ago' },
+      { id: 'n2', title: 'Team Invitation', message: 'Sarah Chen invited you to join Loom UI as Full-Stack React Engineer.', isRead: false, time: '5 hrs ago' }
+    ];
+
+    function getCurrentStudent() {
+      return STUDENTS.find(s => s.uid === currentStudentId) || STUDENTS[0];
+    }
+
+    // 2. DETERMINISTIC 5-FACTOR MATCHING ENGINE
+    function calculateMatch(studentA, studentB) {
+      const skillsA = (studentA.skills || []).map(s => s.name.toLowerCase());
+      const skillsB = (studentB.skills || []).map(s => s.name.toLowerCase());
+
+      const sharedSkills = skillsA.filter(s => skillsB.includes(s));
+      const distinctSkillsB = skillsB.filter(s => !skillsA.includes(s));
+
+      let skillScore = 70;
+      if (distinctSkillsB.length > 0) {
+        skillScore = sharedSkills.length > 0 ? 95 : 85;
+      }
+
+      const intA = studentA.interests || [];
+      const intB = studentB.interests || [];
+      const sharedInt = intA.filter(i => intB.includes(i));
+      const interestScore = sharedInt.length >= 2 ? 95 : (sharedInt.length === 1 ? 80 : 50);
+
+      const rolesA = studentA.preferredRoles || [];
+      const rolesB = studentB.preferredRoles || [];
+      const roleScore = rolesA[0] !== rolesB[0] ? 95 : 65;
+
+      const availA = studentA.availability?.hoursPerWeek || 10;
+      const availB = studentB.availability?.hoursPerWeek || 10;
+      const availabilityScore = Math.abs(availA - availB) <= 5 ? 95 : 80;
+
+      const expScore = 85;
+
+      const finalScore = Math.round(
+        (skillScore * 0.30) +
+        (interestScore * 0.25) +
+        (roleScore * 0.20) +
+        (availabilityScore * 0.15) +
+        (expScore * 0.10)
+      );
+
+      const explanations = [
+        `Complementary roles: ${studentA.fullName.split(' ')[0]} does ${rolesA[0]} while ${studentB.fullName.split(' ')[0]} focuses on ${rolesB[0]}.`,
+        `Shared domain passions: ${sharedInt.slice(0, 2).join(', ') || 'Collaborative engineering'}.`,
+        `Complementary skills added: ${distinctSkillsB.slice(0, 3).join(', ') || 'Specialized tools'}.`,
+        `Strong schedule overlap: ${availB} hrs/week committed to hackathon sprints.`
+      ];
+
+      return {
+        score: Math.min(99, Math.max(30, finalScore)),
+        factors: [
+          { label: 'Complementary Technical Skills', weight: '30%', score: skillScore },
+          { label: 'Shared Project Interests', weight: '25%', score: interestScore },
+          { label: 'Role Alignment', weight: '20%', score: roleScore },
+          { label: 'Availability Overlap', weight: '15%', score: availabilityScore },
+          { label: 'Project Experience', weight: '10%', score: expScore }
+        ],
+        explanations
+      };
+    }
+
+    function calculateTeamMatch(student, team) {
+      const studentSkills = (student.skills || []).map(s => s.name.toLowerCase());
+      const reqSkills = (team.requiredSkills || []).map(s => s.toLowerCase());
+
+      const matched = reqSkills.filter(r => studentSkills.some(s => s.includes(r) || r.includes(s)));
+      const complementary = studentSkills.filter(s => !reqSkills.some(r => s.includes(r) || r.includes(s)));
+
+      const skillScore = reqSkills.length > 0 ? Math.min(100, Math.round((matched.length / reqSkills.length) * 85) + 15) : 75;
+      const interestScore = student.interests.some(i => team.category.includes(i) || i.includes(team.category)) ? 95 : 60;
+      const roleScore = 90;
+      const availabilityScore = 90;
+      const expScore = 85;
+
+      const finalScore = Math.round(
+        (skillScore * 0.30) +
+        (interestScore * 0.25) +
+        (roleScore * 0.20) +
+        (availabilityScore * 0.15) +
+        (expScore * 0.10)
+      );
+
+      const explanations = [
+        `Directly satisfies team requirements: ${matched.slice(0, 2).join(', ') || 'Core tools'}.`,
+        `Aligned with project category: ${team.category}.`,
+        `Brings complementary capabilities: ${complementary.slice(0, 2).join(', ') || 'Full stack'}.`
+      ];
+
+      return {
+        score: Math.min(99, Math.max(35, finalScore)),
+        factors: [
+          { label: 'Complementary Technical Skills', weight: '30%', score: skillScore },
+          { label: 'Shared Project Interests', weight: '25%', score: interestScore },
+          { label: 'Role Alignment', weight: '20%', score: roleScore },
+          { label: 'Availability Overlap', weight: '15%', score: availabilityScore },
+          { label: 'Project Experience', weight: '10%', score: expScore }
+        ],
+        explanations
+      };
+    }
+
+    // 3. NAVIGATION & VIEW CONTROLLER
+    function navigateTo(viewId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(viewId + 'View');
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.dock-nav-item').forEach(el => {
+        el.style.backgroundColor = 'transparent';
+        el.style.color = '#A9A59E';
+      });
+      const activeNav = document.getElementById('nav-' + viewId);
+      if (activeNav) {
+        activeNav.style.backgroundColor = '#242424';
+        activeNav.style.color = '#FFF';
+      }
+
+      // Synchronize Persistent Left Floating Dock Active State
+      document.querySelectorAll('.floating-dock .dock-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.floating-dock .dock-avatar-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (viewId === 'feed') {
+        document.getElementById('dock-btn-feed')?.classList.add('active');
+      } else if (viewId === 'discover' || viewId === 'studentProfile') {
+        document.getElementById('dock-btn-discover')?.classList.add('active');
+      } else if (viewId === 'teams' || viewId === 'teamDetail') {
+        document.getElementById('dock-btn-teams')?.classList.add('active');
+      } else if (viewId === 'dashboard' || viewId === 'applications') {
+        document.getElementById('dock-btn-dashboard')?.classList.add('active');
+      } else if (viewId === 'notifications') {
+        document.getElementById('dock-btn-notifications')?.classList.add('active');
+      } else if (viewId === 'profile') {
+        document.getElementById('dock-btn-profile')?.classList.add('active');
+      }
+
+      // Re-render views if needed
+      if (viewId === 'feed') renderFeedView();
+      if (viewId === 'discover') renderStudentsGrid();
+      if (viewId === 'teams') renderTeamsGrid();
+      if (viewId === 'dashboard') renderDashboardView();
+      if (viewId === 'applications') renderApplicationsView();
+      if (viewId === 'notifications') renderNotificationsView();
+      if (viewId === 'profile') renderStudentProfile(currentStudentId);
+    }
+
+    function switchPersona(uid) {
+      currentStudentId = uid;
+      const st = getCurrentStudent();
+      document.getElementById('headerUserAvatar').src = st.avatarUrl;
+      document.getElementById('dockUserAvatar').src = st.avatarUrl;
+      navigateTo('feed');
+    }
+
+    // 4. FEED VIEW RENDERING
+    function renderFeedView() {
+      const current = getCurrentStudent();
+      const grid = document.getElementById('feedProjectsGrid');
+      grid.innerHTML = '';
+
+      TEAMS.slice(0, 3).forEach(team => {
+        const match = calculateTeamMatch(current, team);
+        const card = document.createElement('div');
+        card.className = 'card-white';
+        card.style.cssText = 'padding: 26px; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--radius-lg);';
+        card.innerHTML = `
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent-terracotta); background: var(--accent-terracotta-subtle); padding: 3px 8px; border-radius: var(--radius-pill);">
+                ${team.category}
+              </span>
+              <button onclick="openWhyMatch('${team.name}', ${match.score}, ${JSON.stringify(match.factors).replace(/"/g, '&quot;')}, ${JSON.stringify(match.explanations).replace(/"/g, '&quot;')})" style="background: #EDF4ED; color: #2D5A27; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(56,102,65,0.2);">
+                ★ ${match.score}% Match
+              </button>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">${team.name}</h3>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px;">${team.projectTitle}</div>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">${team.description}</p>
+            <div style="background: var(--bg-page-subtle); padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 16px;">
+              <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px;">Open Roles:</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-main);">${team.openRoles.map(r => r.title).join(' • ')}</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border-light);">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <img src="${team.members[0]?.avatarUrl || ''}" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover;" />
+              <span style="font-size: 12px; color: var(--text-muted);">${team.memberCount}/${team.teamSizeLimit} members</span>
+            </div>
+            <button onclick="renderTeamDetail('${team.id}')" style="font-size: 13px; font-weight: 700; color: var(--text-main);">View Project →</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Render Hackathons Grid
+      const hGrid = document.getElementById('feedHackathonsGrid');
+      hGrid.innerHTML = '';
+      HACKATHONS.forEach(hack => {
+        const hCard = document.createElement('div');
+        hCard.className = 'card-white';
+        hCard.style.cssText = 'padding: 24px; display: flex; flex-direction: column; justify-content: space-between;';
+        hCard.innerHTML = `
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span style="background: ${hack.badgeBg}; color: ${hack.badgeColor}; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: var(--radius-pill);">
+                ${hack.statusBadge}
+              </span>
+              <span style="font-size: 11px; color: var(--text-muted);">${hack.organizer}</span>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">${hack.title}</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">${hack.description}</p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border-light);">
+            <div>
+              <div style="font-size: 10px; text-transform: uppercase; color: var(--text-muted);">PRIZE POOL</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--text-main);">${hack.prizePool}</div>
+            </div>
+            <button onclick="navigateTo('teams')" class="pill-button-primary" style="padding: 6px 14px; font-size: 12px;">Find Team</button>
+          </div>
+        `;
+        hGrid.appendChild(hCard);
+      });
+    }
+
+    function filterFeedTrack(track, btn) {
+      document.querySelectorAll('.filter-pill').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeedView();
+    }
+
+    // 5. DISCOVER STUDENTS GRID
+    function renderStudentsGrid() {
+      const current = getCurrentStudent();
+      const grid = document.getElementById('studentsGrid');
+      grid.innerHTML = '';
+
+      const query = (document.getElementById('studentSearchInput')?.value || '').toLowerCase();
+      const deptFilter = document.getElementById('studentDeptFilter')?.value || 'All';
+      const roleFilter = document.getElementById('studentRoleFilter')?.value || 'All';
+      const minScore = parseInt(document.getElementById('minScoreSlider')?.value || '0');
+      const sort = document.getElementById('studentSortSelect')?.value || 'match';
+
+      let list = STUDENTS.filter(s => s.uid !== current.uid);
+
+      if (query) {
+        list = list.filter(s => 
+          s.fullName.toLowerCase().includes(query) ||
+          s.department.toLowerCase().includes(query) ||
+          s.collegeName.toLowerCase().includes(query) ||
+          s.skills.some(sk => sk.name.toLowerCase().includes(query))
+        );
+      }
+      if (deptFilter !== 'All') {
+        list = list.filter(s => s.department === deptFilter);
+      }
+      if (roleFilter !== 'All') {
+        list = list.filter(s => s.preferredRoles.includes(roleFilter));
+      }
+
+      let withScores = list.map(s => ({ student: s, match: calculateMatch(current, s) }));
+
+      if (minScore > 0) {
+        withScores = withScores.filter(item => item.match.score >= minScore);
+      }
+
+      if (sort === 'match') withScores.sort((a,b) => b.match.score - a.match.score);
+      if (sort === 'experience') withScores.sort((a,b) => b.student.hackathons - a.student.hackathons);
+      if (sort === 'name') withScores.sort((a,b) => a.student.fullName.localeCompare(b.student.fullName));
+
+      withScores.forEach(({ student, match }) => {
+        const card = document.createElement('div');
+        card.className = 'card-white';
+        card.style.cssText = 'padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--radius-lg);';
+        card.innerHTML = `
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <img src="${student.avatarUrl}" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover;" />
+                <div>
+                  <h4 style="font-size: 16px; font-weight: 700; color: var(--text-main);">${student.fullName}</h4>
+                  <div style="font-size: 11px; color: var(--text-muted);">${student.department} • ${student.academicYear}</div>
+                </div>
+              </div>
+              <button onclick="openWhyMatch('${student.fullName}', ${match.score}, ${JSON.stringify(match.factors).replace(/"/g, '&quot;')}, ${JSON.stringify(match.explanations).replace(/"/g, '&quot;')})" style="background: #EDF4ED; color: #2D5A27; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(56,102,65,0.2);">
+                ★ ${match.score}% Match
+              </button>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">${student.bio}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
+              ${student.skills.map(sk => `<span style="background: var(--bg-page-subtle); border: 1px solid var(--border-light); font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill); font-weight: 600;">${sk.name}</span>`).join('')}
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border-light);">
+            <span style="font-size: 11px; color: var(--text-muted);">${student.availability.status} (${student.availability.hoursPerWeek}h/wk)</span>
+            <button onclick="renderStudentProfile('${student.uid}')" class="pill-button-outline" style="font-size: 12px; padding: 6px 14px;">View Profile</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 6. TEAMS GRID
+    function renderTeamsGrid() {
+      const current = getCurrentStudent();
+      const grid = document.getElementById('teamsGrid');
+      grid.innerHTML = '';
+
+      const query = (document.getElementById('teamSearchInput')?.value || '').toLowerCase();
+      const cat = document.getElementById('teamCategorySelect')?.value || 'All';
+
+      let list = TEAMS;
+      if (query) {
+        list = list.filter(t => t.name.toLowerCase().includes(query) || t.description.toLowerCase().includes(query));
+      }
+      if (cat !== 'All') {
+        list = list.filter(t => t.category === cat);
+      }
+
+      list.forEach(team => {
+        const match = calculateTeamMatch(current, team);
+        const card = document.createElement('div');
+        card.className = 'card-white';
+        card.style.cssText = 'padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--radius-lg);';
+        card.innerHTML = `
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent-terracotta); background: var(--accent-terracotta-subtle); padding: 3px 8px; border-radius: var(--radius-pill);">${team.category}</span>
+              <button onclick="openWhyMatch('${team.name}', ${match.score}, ${JSON.stringify(match.factors).replace(/"/g, '&quot;')}, ${JSON.stringify(match.explanations).replace(/"/g, '&quot;')})" style="background: #EDF4ED; color: #2D5A27; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(56,102,65,0.2);">
+                ★ ${match.score}% Match
+              </button>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">${team.name}</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">${team.description}</p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border-light);">
+            <span style="font-size: 12px; color: var(--text-muted);">${team.memberCount}/${team.teamSizeLimit} members</span>
+            <button onclick="renderTeamDetail('${team.id}')" class="pill-button-primary" style="font-size: 12px; padding: 6px 14px;">View Squad</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 7. TEAM DETAIL & SKILL-GAP ANALYSIS
+    function renderTeamDetail(teamId) {
+      const current = getCurrentStudent();
+      const team = TEAMS.find(t => t.id === teamId) || TEAMS[0];
+      const match = calculateTeamMatch(current, team);
+
+      // Audit skill coverage
+      const memberSkills = team.members.flatMap(m => {
+        const profile = STUDENTS.find(s => s.uid === m.userId);
+        return profile ? profile.skills.map(sk => sk.name.toLowerCase()) : [];
+      });
+
+      const skillGapItems = team.requiredSkills.map(req => {
+        const covered = memberSkills.some(ms => ms.includes(req.toLowerCase()) || req.toLowerCase().includes(ms));
+        const candidates = STUDENTS.filter(s => s.skills.some(sk => sk.name.toLowerCase().includes(req.toLowerCase())));
+        return { skill: req, covered, candidates };
+      });
+
+      const content = document.getElementById('teamDetailContent');
+      content.innerHTML = `
+        <button onclick="navigateTo('teams')" style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px;">← Back to Teams</button>
+        
+        <div class="card-dark" style="padding: 36px; border-radius: var(--radius-xl); margin-bottom: 32px;">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--accent-terracotta); font-weight: 700; margin-bottom: 8px;">${team.category} • ${team.hackathonName || 'Open Sprint'}</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <h1 style="font-size: 32px; font-weight: 800; color: #FFF;">${team.name}</h1>
+              <p style="font-size: 15px; color: #D4CFC6; margin-top: 4px;">${team.projectTitle}</p>
+            </div>
+            <button onclick="openApplyModal('${team.id}')" class="pill-button-primary" style="padding: 12px 24px; font-size: 14px;">Apply to Join Team</button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px;">
+          <div>
+            <div class="card-white" style="padding: 24px; border-radius: var(--radius-lg); margin-bottom: 24px;">
+              <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 10px;">Project Architecture</h3>
+              <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">${team.description}</p>
+            </div>
+
+            <div class="card-white" style="padding: 24px; border-radius: var(--radius-lg);">
+              <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 14px;">Open Positions (${team.openRoles.length})</h3>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                ${team.openRoles.map(r => `
+                  <div style="background: var(--bg-page-subtle); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+                    <div style="font-size: 14px; font-weight: 700;">${r.title}</div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">${r.description}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill-Gap Analysis Card -->
+          <div>
+            <div class="card-white" style="padding: 24px; border-radius: var(--radius-lg);">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--accent-terracotta); font-weight: 700;">CAPABILITY INTELLIGENCE</div>
+              <h3 style="font-size: 18px; font-weight: 800; margin-top: 2px; margin-bottom: 14px;">Team Skill-Gap Analysis</h3>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                Comparing project requirements against existing members. Candidates who can fill missing gaps:
+              </p>
+              
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                ${skillGapItems.map(item => `
+                  <div style="background: var(--bg-page-subtle); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-weight: 700; font-size: 13px;">${item.skill}</span>
+                      <span style="font-size: 11px; font-weight: 700; color: ${item.covered ? 'var(--accent-sage)' : 'var(--accent-terracotta)'};">
+                        ${item.covered ? '✓ Covered' : '⚠ Missing Gap'}
+                      </span>
+                    </div>
+                    ${!item.covered && item.candidates.length > 0 ? `
+                      <div style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">
+                        Suggested campus candidate: <strong>${item.candidates[0].fullName}</strong> (${item.candidates[0].collegeName})
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      navigateTo('teamDetail');
+    }
+
+    // 8. STUDENT PROFILE
+    function renderStudentProfile(uid) {
+      const student = STUDENTS.find(s => s.uid === uid) || STUDENTS[0];
+      const current = getCurrentStudent();
+      const match = calculateMatch(current, student);
+
+      const content = document.getElementById('studentProfileContent');
+      content.innerHTML = `
+        <button onclick="navigateTo('discover')" style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px;">← Back to Directory</button>
+
+        <div class="card-dark" style="padding: 36px; border-radius: var(--radius-xl); margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <img src="${student.avatarUrl}" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.2);" />
+            <div>
+              <h1 style="font-size: 28px; font-weight: 800; color: #FFF;">${student.fullName}</h1>
+              <p style="font-size: 13px; color: #A9A59E; margin-top: 4px;">${student.department} • ${student.academicYear} • ${student.collegeName}</p>
+            </div>
+          </div>
+          ${student.uid !== current.uid ? `
+            <button onclick="openWhyMatch('${student.fullName}', ${match.score}, ${JSON.stringify(match.factors).replace(/"/g, '&quot;')}, ${JSON.stringify(match.explanations).replace(/"/g, '&quot;')})" style="background: #EDF4ED; color: #2D5A27; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: var(--radius-pill);">
+              ★ ${match.score}% Compatibility Score
+            </button>
+          ` : ''}
+        </div>
+
+        <div class="card-white" style="padding: 28px; border-radius: var(--radius-lg); margin-bottom: 24px;">
+          <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 12px;">Technical Skills & Proficiency</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+            ${student.skills.map(sk => `
+              <div style="background: var(--bg-page-subtle); padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 700;">${sk.name}</span>
+                <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent-terracotta); background: #FFF; padding: 2px 6px; border-radius: var(--radius-pill);">${sk.level}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card-white" style="padding: 28px; border-radius: var(--radius-lg);">
+          <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 12px;">Projects & Inventions</h3>
+          ${student.projects.map(p => `
+            <div style="background: var(--bg-page-subtle); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: 10px;">
+              <h4 style="font-size: 15px; font-weight: 700;">${p.title}</h4>
+              <div style="font-size: 12px; color: var(--accent-terracotta); font-weight: 600; margin-top: 2px;">Role: ${p.role}</div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 6px;">${p.description}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      navigateTo('studentProfile');
+    }
+
+    // 9. DASHBOARD
+    function renderDashboardView() {
+      const current = getCurrentStudent();
+      const content = document.getElementById('dashboardContent');
+      content.innerHTML = `
+        <div class="card-dark" style="padding: 36px; border-radius: var(--radius-xl); margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--accent-terracotta); font-weight: 700; letter-spacing: 0.08em;">CAMPUS HUB</div>
+            <h1 style="font-size: 30px; font-weight: 800; color: #FFF; margin-top: 2px;">Welcome back, ${current.fullName}</h1>
+            <p style="font-size: 13px; color: #A9A59E; margin-top: 4px;">${current.department} • ${current.collegeName}</p>
+          </div>
+          <button onclick="openCreateTeamModal()" class="pill-button-primary">+ Post a Team</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px;">
+          <div class="card-white" style="padding: 18px; border-radius: var(--radius-md);">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Profile Strength</div>
+            <div style="font-size: 26px; font-weight: 800; color: var(--accent-terracotta);">100%</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">All 5 factors calibrated</div>
+          </div>
+          <div class="card-white" style="padding: 18px; border-radius: var(--radius-md);">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Squads</div>
+            <div style="font-size: 26px; font-weight: 800; color: var(--text-main);">1</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Prism Engine</div>
+          </div>
+          <div class="card-white" style="padding: 18px; border-radius: var(--radius-md);" onclick="navigateTo('applications')" style="cursor: pointer;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pending Requests</div>
+            <div style="font-size: 26px; font-weight: 800; color: var(--text-main);">${userApplications.length + userInvitations.length}</div>
+            <div style="font-size: 11px; color: var(--accent-terracotta); margin-top: 2px;">Track pipeline →</div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">Top Recommended Teammates For You</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+          ${STUDENTS.filter(s => s.uid !== current.uid).map(st => {
+            const m = calculateMatch(current, st);
+            return `
+              <div class="card-white" style="padding: 20px; border-radius: var(--radius-md);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <strong style="font-size: 15px;">${st.fullName}</strong>
+                  <span style="font-size: 12px; font-weight: 700; color: var(--accent-sage);">★ ${m.score}% Match</span>
+                </div>
+                <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 10px;">${st.bio}</p>
+                <button onclick="renderStudentProfile('${st.uid}')" class="pill-button-outline" style="font-size: 11px; padding: 4px 10px;">Profile</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // 10. APPLICATIONS
+    function renderApplicationsView() {
+      const content = document.getElementById('applicationsContent');
+      content.innerHTML = `
+        <h1 class="font-serif" style="font-size: 32px; font-weight: 500; margin-bottom: 24px;">Applications & Invitations</h1>
+        
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase;">Sent Applications (${userApplications.length})</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
+          ${userApplications.map(app => `
+            <div class="card-white" style="padding: 20px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="font-size: 16px;">${app.teamName}</strong>
+                <div style="font-size: 13px; color: var(--text-secondary);">Role: ${app.roleTitle}</div>
+              </div>
+              <span style="background: #FEF3C7; color: #B45309; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; text-transform: uppercase;">
+                ${app.status}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase;">Received Invitations (${userInvitations.length})</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          ${userInvitations.map(inv => `
+            <div class="card-white" style="padding: 20px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="font-size: 16px;">${inv.teamName}</strong>
+                <div style="font-size: 13px; color: var(--text-secondary);">Role: ${inv.roleTitle} • Invited by ${inv.inviterName}</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button onclick="acceptInvitation('${inv.id}')" class="pill-button-primary" style="padding: 6px 14px; font-size: 12px;">Accept</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function acceptInvitation(id) {
+      alert('Invitation accepted! You are now part of the team roster.');
+      userInvitations = userInvitations.filter(i => i.id !== id);
+      renderApplicationsView();
+    }
+
+    // 11. NOTIFICATIONS
+    function renderNotificationsView() {
+      const list = document.getElementById('notificationsList');
+      list.innerHTML = '';
+      userNotifications.forEach(n => {
+        const item = document.createElement('div');
+        item.className = 'card-white';
+        item.style.cssText = 'padding: 16px 20px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;';
+        item.innerHTML = `
+          <div>
+            <div style="font-size: 14px; font-weight: 700;">${n.title}</div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">${n.message}</p>
+            <span style="font-size: 11px; color: var(--text-muted);">${n.time}</span>
+          </div>
+          ${!n.isRead ? '<span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-terracotta);"></span>' : ''}
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function markAllNotificationsRead() {
+      userNotifications.forEach(n => n.isRead = true);
+      document.getElementById('unreadBadge').style.display = 'none';
+      const dockDot = document.getElementById('dockUnreadDot');
+      if (dockDot) dockDot.style.display = 'none';
+      renderNotificationsView();
+    }
+
+    // 12. MODAL CONTROLS
+    function openWhyMatch(targetName, score, factors, explanations) {
+      document.getElementById('modalTargetName').innerText = `Why this match with ${targetName}?`;
+      document.getElementById('modalScoreDisplay').innerText = score + '%';
+
+      const expList = document.getElementById('modalExplanationsList');
+      expList.innerHTML = explanations.map(exp => `
+        <div style="display: flex; gap: 8px; font-size: 13px; color: var(--text-main); background: var(--bg-page-subtle); padding: 8px 12px; border-radius: 6px;">
+          <span style="color: var(--accent-terracotta);">✓</span>
+          <span>${exp}</span>
+        </div>
+      `).join('');
+
+      const barList = document.getElementById('modalFactorBars');
+      barList.innerHTML = factors.map(f => `
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
+            <span>${f.label} (${f.weight})</span>
+            <strong>${f.score}/100</strong>
+          </div>
+          <div style="width: 100%; height: 5px; background: var(--bg-page); border-radius: 9999px; overflow: hidden;">
+            <div style="width: ${f.score}%; height: 100%; background: var(--accent-terracotta);"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('whyMatchModal').classList.add('open');
+    }
+
+    function openApplyModal(teamId) {
+      const team = TEAMS.find(t => t.id === teamId) || TEAMS[0];
+      const match = calculateTeamMatch(getCurrentStudent(), team);
+
+      document.getElementById('applyTeamId').value = team.id;
+      document.getElementById('applyModalTeamName').innerText = `Apply to ${team.name}`;
+      document.getElementById('applyModalMatchScore').innerText = `${match.score}% Compatibility`;
+
+      const sel = document.getElementById('applyRoleSelect');
+      sel.innerHTML = team.openRoles.map(r => `<option value="${r.id}">${r.title}</option>`).join('');
+
+      document.getElementById('applyModal').classList.add('open');
+    }
+
+    function handleApplySubmit(e) {
+      e.preventDefault();
+      const teamId = document.getElementById('applyTeamId').value;
+      const team = TEAMS.find(t => t.id === teamId);
+      const role = document.getElementById('applyRoleSelect').options[document.getElementById('applyRoleSelect').selectedIndex].text;
+      const msg = document.getElementById('applyMessageInput').value;
+
+      userApplications.unshift({
+        id: 'app-' + Date.now(),
+        teamId,
+        teamName: team.name,
+        roleTitle: role,
+        status: 'pending',
+        date: new Date().toISOString().slice(0, 10),
+        message: msg
+      });
+
+      closeModal('applyModal');
+      alert(`🎉 Application submitted to ${team.name}! The team leader will review your request.`);
+      navigateTo('applications');
+    }
+
+    function openCreateTeamModal() {
+      document.getElementById('createTeamModal').classList.add('open');
+    }
+
+    function handleCreateTeamSubmit(e) {
+      e.preventDefault();
+      const current = getCurrentStudent();
+      const name = document.getElementById('newTeamName').value;
+      const cat = document.getElementById('newTeamCategory').value;
+      const title = document.getElementById('newProjectTitle').value;
+      const desc = document.getElementById('newTeamDesc').value;
+      const skills = document.getElementById('newTeamSkills').value.split(',').map(s => s.trim());
+      const openRoleTitle = document.getElementById('newTeamOpenRole').value;
+      const limit = parseInt(document.getElementById('newTeamSizeLimit').value);
+
+      const newT = {
+        id: 'team-' + Date.now(),
+        name,
+        projectTitle: title,
+        description: desc,
+        category: cat,
+        createdBy: current.uid,
+        creatorName: current.fullName,
+        collegeName: current.collegeName,
+        memberCount: 1,
+        teamSizeLimit: limit,
+        requiredSkills: skills,
+        openRoles: [{ id: 'r-' + Date.now(), title: openRoleTitle, description: 'Core contributor', status: 'open' }],
+        members: [{ userId: current.uid, fullName: current.fullName, role: 'Team Leader', isLeader: true, avatarUrl: current.avatarUrl }]
+      };
+
+      TEAMS.unshift(newT);
+      closeModal('createTeamModal');
+      alert(`🚀 Team "${name}" launched successfully!`);
+      renderTeamDetail(newT.id);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // INITIAL LOAD
+    renderFeedView();
+  </script>
+</body>
+</html>
