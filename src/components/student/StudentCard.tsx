@@ -47,7 +47,13 @@ export const StudentCard: React.FC<StudentCardProps> = ({
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', marginBottom: '14px' }}>
           <div style={{ display: 'flex', gap: '12px' }}>
             <img
-              src={student.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'}
+              src={
+                student.avatarUrl && !student.avatarUrl.includes('dicebear.com')
+                  ? student.avatarUrl
+                  : isSelf
+                    ? '/images/img.jpg'
+                    : `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(student.fullName || student.name || 'Student')}`
+              }
               alt={student.fullName}
               style={{
                 width: '48px',
@@ -55,7 +61,9 @@ export const StudentCard: React.FC<StudentCardProps> = ({
                 borderRadius: '50%',
                 objectFit: 'cover',
                 border: '2px solid #FFF',
-                boxShadow: 'var(--shadow-sm)'
+                boxShadow: 'var(--shadow-sm)',
+                backgroundColor: '#1E1E1E',
+                flexShrink: 0
               }}
             />
             <div>
