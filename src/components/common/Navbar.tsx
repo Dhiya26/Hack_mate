@@ -293,7 +293,7 @@ export const Navbar: React.FC = () => {
                     }}
                   >
                     <img
-                      src={studentProfile?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100'}
+                      src={studentProfile?.avatarUrl || '/images/img.jpg'}
                       alt={studentProfile?.fullName || 'User'}
                       style={{
                         width: '32px',
