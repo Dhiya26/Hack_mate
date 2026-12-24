@@ -6,16 +6,16 @@ import { useNotifications } from '../../context/NotificationContext';
 
 export const FloatingDock: React.FC = () => {
   const location = useLocation();
-  const { studentProfile } = useAuth();
+  const { currentUser, studentProfile, isGuest } = useAuth();
   const { unreadCount } = useNotifications();
 
-  // Hide floating dock on login page
-  if (location.pathname === '/login') {
+  // Hide floating dock on login screen
+  if (location.pathname === '/login' || (location.pathname === '/' && !currentUser && !isGuest)) {
     return null;
   }
 
   const items = [
-    { icon: Home, label: 'Home', path: '/' },
+    { icon: Home, label: 'Home', path: '/home' },
     { icon: Compass, label: 'Discover Students', path: '/discover' },
     { icon: Users, label: 'Browse Teams', path: '/teams' },
     { icon: MessageSquare, label: 'Squad Chats', path: '/chats' },

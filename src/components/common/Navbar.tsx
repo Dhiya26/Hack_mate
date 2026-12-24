@@ -19,23 +19,22 @@ import {
 import { mockStore } from '../../services/mockStore';
 
 export const Navbar: React.FC = () => {
-  const { currentUser, studentProfile, logout, isConfigured } = useAuth();
+  const { currentUser, studentProfile, logout, isConfigured, isGuest } = useAuth();
   const { unreadCount, notifications, markAsRead, markAllAsRead } = useNotifications();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Hide navbar on login page
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  // Hide navbar on login page
-  if (location.pathname === '/login') {
+  // Hide navbar on login screen
+  if (location.pathname === '/login' || (location.pathname === '/' && !currentUser && !isGuest)) {
     return null;
   }
   
   const navLinks = [
-    { label: 'Home', path: '/' },
+    { label: 'Home', path: '/home' },
     { label: 'Discover', path: '/discover' },
     { label: 'Teams', path: '/teams' },
     { label: 'Chats', path: '/chats', authOnly: true },
@@ -409,6 +408,20 @@ export const Navbar: React.FC = () => {
               </>
             ) : (
               <>
+                {isGuest && (
+                  <span style={{
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                    color: 'var(--accent-terracotta)',
+                    backgroundColor: 'var(--accent-terracotta-subtle)',
+                    padding: '4px 10px',
+                    borderRadius: 'var(--radius-pill)',
+                  }}>
+                    Guest
+                  </span>
+                )}
                 <Link to="/login" className="pill-button-outline" style={{ fontSize: '13px', padding: '8px 18px' }}>
                   Sign In
                 </Link>

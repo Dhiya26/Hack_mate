@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FloatingDock } from '../components/common/FloatingDock';
 import { TeamCard } from '../components/team/TeamCard';
-import { INITIAL_TEAMS, INITIAL_HACKATHONS } from '../services/mockStore';
+import { INITIAL_TEAMS } from '../services/mockStore';
 import { 
   ArrowRight, 
   Sparkles, 
@@ -246,7 +246,7 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-                    {/* Lower Hero: 3 Highlight Cards matching Figma */}
+          {/* Lower Hero: 3 Highlight Cards matching Figma */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -286,33 +286,6 @@ export const LandingPage: React.FC = () => {
                 <div style={{ fontSize: '11px', color: '#8E8A81', marginTop: '2px' }}>
                   Stanford University • 2 Spots Available
                 </div>
-              </div>
-            </div>
-
-            {/* Card 2: White Stat Card */}
-            <div style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: 'var(--radius-lg)',
-              padding: '20px 24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              color: 'var(--text-main)',
-              boxShadow: 'var(--shadow-md)'
-            }}>
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '22px', fontWeight: 800, letterSpacing: '-0.5px' }}>350+</div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 500 }}>Hackathons</div>
-              </div>
-              <div style={{ width: '1px', height: '28px', backgroundColor: 'var(--border-light)' }} />
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '22px', fontWeight: 800, letterSpacing: '-0.5px' }}>12k+</div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 500 }}>Active Students</div>
-              </div>
-              <div style={{ width: '1px', height: '28px', backgroundColor: 'var(--border-light)' }} />
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-sage)', letterSpacing: '-0.5px' }}>97%</div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 500 }}>Match Rate</div>
               </div>
             </div>
 
@@ -436,143 +409,6 @@ export const LandingPage: React.FC = () => {
               <span>View All Active Teams</span>
               <ArrowRight size={14} />
             </Link>
-          </div>
-        </section>
-
-
-        {/* ======================================================== */}
-        {/* SECTION 2: Hackathon Calendar & Sprints Matching Figma  */}
-        {/* ======================================================== */}
-        <section style={{ marginBottom: '64px' }}>
-          
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: '16px',
-            marginBottom: '28px'
-          }}>
-            <div>
-              <div style={{
-                fontSize: '11px',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: 'var(--accent-terracotta)',
-                fontWeight: 700
-              }}>
-                UPCOMING COMPETITIONS
-              </div>
-              <h2 className="font-serif" style={{
-                fontSize: '32px',
-                fontWeight: 500,
-                color: 'var(--text-main)',
-                marginTop: '4px',
-                letterSpacing: '-0.5px'
-              }}>
-                Hackathon Calendar & Sprints
-              </h2>
-            </div>
-
-            <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>
-              LIST YOUR EVENT • VIEW FULL CALENDAR
-            </div>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '24px'
-          }}>
-            {INITIAL_HACKATHONS.map(hack => {
-              const badgeBg = hack.badgeType === 'urgent' ? 'var(--accent-terracotta-subtle)' : (hack.badgeType === 'warning' ? '#FEF3C7' : '#EDF4ED');
-              const badgeColor = hack.badgeType === 'urgent' ? 'var(--accent-terracotta)' : (hack.badgeType === 'warning' ? '#B45309' : '#2D5A27');
-
-              return (
-                <div
-                  key={hack.id}
-                  className="card-white"
-                  style={{
-                    padding: '24px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between'
-                  }}
-                >
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                      <span style={{
-                        backgroundColor: badgeBg,
-                        color: badgeColor,
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        padding: '3px 8px',
-                        borderRadius: 'var(--radius-pill)',
-                        letterSpacing: '0.04em'
-                      }}>
-                        {hack.statusBadge}
-                      </span>
-                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                        {hack.organizer}
-                      </span>
-                    </div>
-
-                    <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '8px' }}>
-                      {hack.title}
-                    </h3>
-
-                    <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', marginBottom: '16px' }}>
-                      {hack.description}
-                    </p>
-
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '16px' }}>
-                      {hack.tags.map(tag => (
-                        <span
-                          key={tag}
-                          style={{
-                            backgroundColor: 'var(--bg-page-subtle)',
-                            color: 'var(--text-secondary)',
-                            fontSize: '11px',
-                            fontWeight: 500,
-                            padding: '2px 8px',
-                            borderRadius: 'var(--radius-pill)'
-                          }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    paddingTop: '16px',
-                    borderTop: '1px solid var(--border-light)'
-                  }}>
-                    <div>
-                      <div style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>PRIZE POOL</div>
-                      <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-main)' }}>{hack.prizePool}</div>
-                    </div>
-
-                    <div>
-                      <div style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>TEAMS JOINED</div>
-                      <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-main)' }}>{hack.teamCount} Teams</div>
-                    </div>
-
-                    <Link
-                      to={`/teams?hackathon=${encodeURIComponent(hack.title)}`}
-                      className="pill-button-primary"
-                      style={{ padding: '6px 14px', fontSize: '12px' }}
-                    >
-                      Find Team
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </section>
 

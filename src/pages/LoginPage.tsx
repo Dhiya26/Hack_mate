@@ -14,8 +14,13 @@ import {
 } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
-  const { currentUser, login, register, studentProfile } = useAuth();
+  const { currentUser, login, register, studentProfile, enterGuestMode } = useAuth();
   const navigate = useNavigate();
+
+  const handleExploreAsGuest = () => {
+    enterGuestMode();
+    navigate('/home');
+  };
 
   // Active Tab: 'signin' | 'signup' | 'reset'
   const [activeTab, setActiveTab] = useState<'signin' | 'signup' | 'reset'>('signin');
@@ -498,6 +503,33 @@ export const LoginPage: React.FC = () => {
                         <span>{submitting ? 'Signing in...' : 'Sign in'}</span>
                         <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>arrow_forward</span>
                       </button>
+
+                      <button
+                        type="button"
+                        onClick={handleExploreAsGuest}
+                        style={{
+                          width: '100%',
+                          height: '42px',
+                          backgroundColor: '#ffffff',
+                          color: '#1b1c17',
+                          border: '1px solid #8d706b',
+                          fontSize: '13px',
+                          fontWeight: 500,
+                          borderRadius: '4px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '6px',
+                          cursor: 'pointer',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <span>Explore as Guest</span>
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>explore</span>
+                      </button>
+                      <p style={{ textAlign: 'center', fontSize: '11px', color: '#5e5e5c', marginTop: '-6px' }}>
+                        View teams, projects, and talent discovery without signing in.
+                      </p>
                     </form>
 
                     <p style={{ textAlign: 'center', fontSize: '13px', color: '#5e5e5c', paddingTop: '4px' }}>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { Navbar } from './components/common/Navbar';
@@ -31,7 +31,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; requireOnboarding?: 
   children,
   requireOnboarding = true
 }) => {
-  const { currentUser, studentProfile, loading } = useAuth();
+  const { currentUser, studentProfile, loading, isGuest } = useAuth();
 
   if (loading) {
     return (
@@ -48,6 +48,41 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; requireOnboarding?: 
   }
 
   if (!currentUser) {
+    if (isGuest) {
+      return (
+        <div className="container-custom" style={{ padding: '80px 24px', maxWidth: '560px', textAlign: 'center' }}>
+          <div className="card-white" style={{ padding: '40px 32px' }}>
+            <div style={{
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--accent-terracotta)',
+              marginBottom: '10px'
+            }}>
+              Guest Preview Mode
+            </div>
+            <h2 className="font-serif" style={{ fontSize: '28px', color: 'var(--text-main)', marginBottom: '10px' }}>
+              Sign in to access this page
+            </h2>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '24px' }}>
+              You can browse Home, Discover, Teams, and About as a guest. Create an account or sign in to use personal dashboards, chats, applications, and team management.
+            </p>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link to="/login" className="pill-button-primary" style={{ padding: '10px 22px' }}>
+                Sign In
+              </Link>
+              <Link to="/signup" className="pill-button-outline" style={{ padding: '10px 22px' }}>
+                Create Account
+              </Link>
+              <Link to="/home" className="pill-button-outline" style={{ padding: '10px 22px' }}>
+                Back to Home
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
     return <Navigate to="/login" replace />;
   }
 
@@ -58,24 +93,36 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; requireOnboarding?: 
   return <>{children}</>;
 };
 
-export const App: React.FC = () => {
-  const isFileProtocol = typeof window !== 'undefined' && window.location.protocol === 'file:';
-  const Router = isFileProtocol ? HashRouter : BrowserRouter;
+const RootRoute: React.FC = () => {
+  const { currentUser, isGuest, loading } = useAuth();
+  if (loading) {
+    return null;
+  }
+  if (currentUser || isGuest) {
+    return <LandingPage />;
+  }
+  return <LoginPage />;
+};
+
+const AppShell: React.FC = () => {
+  const location = useLocation();
+  const { currentUser, isGuest } = useAuth();
+  const isLoginScreen =
+    location.pathname === '/login' ||
+    (location.pathname === '/' && !currentUser && !isGuest);
 
   return (
-    <Router>
-      <AuthProvider>
-        <NotificationProvider>
-          <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', position: 'relative' }}>
-            <Navbar />
-            <FloatingDock />
-            <main style={{ flex: 1 }}>
-              <Routes>
-                {/* Public Routes */}
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/home.html" element={<LandingPage />} />
-                <Route path="/index.html" element={<LandingPage />} />
-                <Route path="/login" element={<LoginPage />} />
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', position: 'relative' }}>
+      <Navbar />
+      <FloatingDock />
+      <main style={{ flex: 1 }}>
+        <Routes>
+          {/* Root opens on Login unless signed in or exploring as guest */}
+          <Route path="/" element={<RootRoute />} />
+          <Route path="/home" element={<LandingPage />} />
+          <Route path="/home.html" element={<LandingPage />} />
+          <Route path="/index.html" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
                 <Route path="/signup" element={<RegisterPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 <Route path="/about" element={<AboutPage />} />
@@ -178,16 +225,28 @@ export const App: React.FC = () => {
                       <p style={{ color: 'var(--text-secondary)', marginTop: '8px' }}>
                         The requested route does not exist.
                       </p>
-                      <a href="/" className="pill-button-primary" style={{ marginTop: '20px', display: 'inline-flex' }}>
+                      <Link to="/home" className="pill-button-primary" style={{ marginTop: '20px', display: 'inline-flex' }}>
                         Return to Homepage
-                      </a>
+                      </Link>
                     </div>
                   }
                 />
-              </Routes>
-            </main>
-            <Footer />
-          </div>
+        </Routes>
+      </main>
+      {!isLoginScreen && <Footer />}
+    </div>
+  );
+};
+
+export const App: React.FC = () => {
+  const isFileProtocol = typeof window !== 'undefined' && window.location.protocol === 'file:';
+  const Router = isFileProtocol ? HashRouter : BrowserRouter;
+
+  return (
+    <Router>
+      <AuthProvider>
+        <NotificationProvider>
+          <AppShell />
         </NotificationProvider>
       </AuthProvider>
     </Router>

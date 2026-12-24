@@ -16,11 +16,14 @@ interface AuthContextType {
   studentProfile: StudentProfile | null;
   loading: boolean;
   isConfigured: boolean;
+  isGuest: boolean;
+  enterGuestMode: () => void;
+  exitGuestMode: () => void;
   login: (email: string, pass: string) => Promise<void>;
   register: (email: string, pass: string, fullName?: string) => Promise<void>;
   logout: () => Promise<void>;
   updateProfile: (data: Partial<StudentProfile>) => Promise<StudentProfile>;
-    refreshProfile: () => Promise<void>;
+  refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -29,7 +32,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isGuest, setIsGuest] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.sessionStorage.getItem('hackmate_guest') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const isConfigured = isFirebaseConfigured();
+
+  const enterGuestMode = () => {
+    try {
+      window.sessionStorage.setItem('hackmate_guest', 'true');
+    } catch {
+      // ignore storage errors
+    }
+    setIsGuest(true);
+  };
+
+  const exitGuestMode = () => {
+    try {
+      window.sessionStorage.removeItem('hackmate_guest');
+    } catch {
+      // ignore storage errors
+    }
+    setIsGuest(false);
+  };
 
   const loadProfile = async (uid: string) => {
     try {
@@ -50,6 +78,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!isMounted) return;
       setCurrentUser(user);
       if (user) {
+        exitGuestMode();
         // Fast-path: check locally cached profile first
         const cached = mockStore.getStudent(user.uid);
         if (cached && isMounted) {
@@ -83,6 +112,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(true);
     try {
       const user = await loginWithEmail(email, pass);
+      exitGuestMode();
       setCurrentUser(user);
       const cached = mockStore.getStudent(user.uid);
       if (cached) setStudentProfile(cached);
@@ -96,6 +126,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(true);
     try {
       const user = await registerWithEmail(email, pass, fullName);
+      exitGuestMode();
       setCurrentUser(user);
       const cached = mockStore.getStudent(user.uid);
       if (cached) setStudentProfile(cached);
@@ -107,6 +138,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     await logoutUser();
+    exitGuestMode();
     setCurrentUser(null);
     setStudentProfile(null);
   };
@@ -131,11 +163,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         studentProfile,
         loading,
         isConfigured,
+        isGuest,
+        enterGuestMode,
+        exitGuestMode,
         login,
         register,
         logout,
         updateProfile,
-                refreshProfile
+        refreshProfile
       }}
     >
       {children}
