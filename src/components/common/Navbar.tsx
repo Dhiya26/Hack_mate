@@ -26,7 +26,6 @@ export const Navbar: React.FC = () => {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
   // Hide navbar on login screen
   if (location.pathname === '/login' || (location.pathname === '/' && !currentUser && !isGuest)) {
@@ -149,10 +148,7 @@ export const Navbar: React.FC = () => {
                 {/* Notifications Bell Dropdown */}
                 <div style={{ position: 'relative' }}>
                   <button
-                    onClick={() => {
-                      setNotifDropdownOpen(!notifDropdownOpen);
-                      setUserDropdownOpen(false);
-                    }}
+                    onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
                     style={{
                       width: '38px',
                       height: '38px',
@@ -275,136 +271,34 @@ export const Navbar: React.FC = () => {
                   )}
                 </div>
 
-                {/* User Avatar Dropdown */}
-                <div style={{ position: 'relative' }}>
-                  <button
-                    onClick={() => {
-                      setUserDropdownOpen(!userDropdownOpen);
-                      setNotifDropdownOpen(false);
-                    }}
+                {/* Direct Link to My Profile */}
+                <Link
+                  to="/profile"
+                  title="My Profile"
+                  aria-label="My Profile"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '3px',
+                    borderRadius: 'var(--radius-pill)',
+                    border: '1px solid var(--border-light)',
+                    backgroundColor: '#FFFFFF',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <img
+                    src={studentProfile?.avatarUrl || '/images/img.jpg'}
+                    alt={studentProfile?.fullName || 'My Profile'}
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '3px',
-                      borderRadius: 'var(--radius-pill)',
-                      border: '1px solid var(--border-light)',
-                      backgroundColor: '#FFFFFF'
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      display: 'block'
                     }}
-                  >
-                    <img
-                      src={studentProfile?.avatarUrl || '/images/img.jpg'}
-                      alt={studentProfile?.fullName || 'User'}
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        objectFit: 'cover'
-                      }}
-                    />
-                  </button>
-
-                  {userDropdownOpen && (
-                    <div style={{
-                      position: 'absolute',
-                      right: 0,
-                      top: '46px',
-                      width: '220px',
-                      backgroundColor: '#FFFFFF',
-                      borderRadius: 'var(--radius-lg)',
-                      border: '1px solid var(--border-light)',
-                      boxShadow: 'var(--shadow-lg)',
-                      padding: '8px',
-                      zIndex: 100
-                    }}>
-                      <div style={{ padding: '8px', borderBottom: '1px solid var(--border-light)' }}>
-                        <div style={{ fontWeight: 700, fontSize: '13px' }}>{studentProfile?.fullName || 'Student'}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{studentProfile?.email}</div>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '6px 0' }}>
-                        <Link
-                          to="/dashboard"
-                          onClick={() => setUserDropdownOpen(false)}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '8px',
-                            fontSize: '13px',
-                            color: 'var(--text-main)',
-                            borderRadius: '6px'
-                          }}
-                        >
-                          <Layers size={15} /> Dashboard
-                        </Link>
-                        <Link
-                          to="/profile"
-                          onClick={() => setUserDropdownOpen(false)}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '8px',
-                            fontSize: '13px',
-                            color: 'var(--text-main)',
-                            borderRadius: '6px'
-                          }}
-                        >
-                          <User size={15} /> My Profile
-                        </Link>
-                        <Link
-                          to="/applications"
-                          onClick={() => setUserDropdownOpen(false)}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '8px',
-                            fontSize: '13px',
-                            color: 'var(--text-main)',
-                            borderRadius: '6px'
-                          }}
-                        >
-                          <CheckCircle2 size={15} /> Applications
-                        </Link>
-                        <Link
-                          to="/chats"
-                          onClick={() => setUserDropdownOpen(false)}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '8px',
-                            fontSize: '13px',
-                            color: 'var(--text-main)',
-                            borderRadius: '6px'
-                          }}
-                        >
-                          <MessageSquare size={15} /> Squad Chats
-                        </Link>
-                      </div>
-
-                      <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '6px' }}>
-                        <button
-                          onClick={handleLogout}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '8px',
-                            fontSize: '13px',
-                            color: '#DC2626',
-                            width: '100%',
-                            textAlign: 'left'
-                          }}
-                        >
-                          <LogOut size={15} /> Log Out
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  />
+                </Link>
               </>
             ) : (
               <>
