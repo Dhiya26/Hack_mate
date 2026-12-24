@@ -113,41 +113,18 @@ export const FloatingDock: React.FC = () => {
             borderRadius: '50%'
           })}
         >
-          {studentProfile?.avatarUrl ? (
-            <img
-              src={studentProfile.avatarUrl}
-              alt="Avatar"
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                objectFit: 'cover'
-              }}
-            />
-          ) : (
-            <div style={{
+          <img
+            src={studentProfile?.avatarUrl || '/images/default-avatar.jpg'}
+            alt={studentProfile?.fullName || 'Profile'}
+            style={{
               width: '32px',
               height: '32px',
               borderRadius: '50%',
-              backgroundColor: '#5E35B1',
-              color: '#FFFFFF',
-              fontWeight: 700,
-              fontSize: '13px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              letterSpacing: '0.5px'
-            }}>
-              {studentProfile?.fullName
-                ? studentProfile.fullName
-                    .split(' ')
-                    .map((n: string) => n[0])
-                    .join('')
-                    .slice(0, 2)
-                    .toUpperCase()
-                : 'DD'}
-            </div>
-          )}
+              objectFit: 'cover',
+              display: 'block',
+              border: '1px solid rgba(20, 20, 19, 0.12)'
+            }}
+          />
         </NavLink>
       </div>
 
