@@ -449,7 +449,7 @@ export const PostLoginWelcome: React.FC<PostLoginWelcomeProps> = ({
                   textShadow: '0 2px 16px rgba(0, 0, 0, 0.8)',
                 }}
               >
-                "Alone, you imagine..."
+                "Collaboration meets innovation..."
               </h2>
               <p
                 style={{
@@ -615,9 +615,9 @@ export const PostLoginWelcome: React.FC<PostLoginWelcomeProps> = ({
                   textShadow: '0 4px 28px rgba(0, 0, 0, 0.9)',
                 }}
               >
-                Alone, You Imagine.{' '}
+                Collaboration{' '}
                 <span style={{ fontStyle: 'italic', color: '#E8593A' }}>
-                  Together, You Innovate.
+                  Meets Innovation.
                 </span>
               </motion.h1>
 
