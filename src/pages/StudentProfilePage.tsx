@@ -209,7 +209,13 @@ export const StudentProfilePage: React.FC = () => {
           {/* Avatar and Info */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
             <img
-              src={profile.avatarUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(displayName)}`}
+              src={
+                profile.avatarUrl && !profile.avatarUrl.includes('dicebear.com')
+                  ? profile.avatarUrl
+                  : isSelf
+                    ? '/images/img.jpg'
+                    : `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(displayName)}`
+              }
               alt={displayName}
               style={{
                 width: '96px',
