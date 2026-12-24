@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
   DEPARTMENT_OPTIONS, 
   ACADEMIC_YEAR_OPTIONS, 
   AcademicYear, 
+  ExtractedResumeData,
+  StudentProfile,
   UserProfileProject, 
   UserProfileExperience 
 } from '../types';
@@ -21,8 +23,17 @@ import {
   FolderPlus, 
   AlertCircle, 
   CheckCircle2, 
-  Loader2 
+  Loader2,
+  FileText,
+  Upload
 } from 'lucide-react';
+import {
+  formatFileSize,
+  uploadUserResume,
+  validateResumePdf
+} from '../services/firebase/resumes';
+import { parseResumePdf } from '../services/resumeParser';
+import { ResumeReviewModal } from '../components/resume/ResumeReviewModal';
 
 export const OnboardingPage: React.FC = () => {
   const { currentUser, studentProfile, updateProfile } = useAuth();
@@ -40,6 +51,28 @@ export const OnboardingPage: React.FC = () => {
   const email = currentUser?.email || studentProfile?.email || '';
   const [linkedinUrl, setLinkedinUrl] = useState(studentProfile?.linkedinUrl || '');
   const [aboutMe, setAboutMe] = useState(studentProfile?.bio || studentProfile?.aboutMe || '');
+
+  // Resume autofill state
+  const resumeInputRef = useRef<HTMLInputElement | null>(null);
+  const [resumeUploading, setResumeUploading] = useState(false);
+  const [resumeProgress, setResumeProgress] = useState(0);
+  const [resumeMeta, setResumeMeta] = useState({
+    resumeUrl: studentProfile?.resumeUrl || '',
+    resumeFileName: studentProfile?.resumeFileName || '',
+    resumeFileSize: studentProfile?.resumeFileSize || 0,
+    resumeUploadedAt: studentProfile?.resumeUploadedAt || '',
+    resumeStoragePath: studentProfile?.resumeStoragePath || ''
+  });
+  const [extraProfileFields, setExtraProfileFields] = useState<Partial<StudentProfile>>({
+    phone: studentProfile?.phone || '',
+    githubUrl: studentProfile?.githubUrl || '',
+    education: studentProfile?.education || '',
+    certifications: studentProfile?.certifications || [],
+    achievements: studentProfile?.achievements || []
+  });
+  const [extractedResume, setExtractedResume] = useState<ExtractedResumeData | null>(null);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [resumeNote, setResumeNote] = useState<string | null>(null);
 
   // Skills: dynamic list with at least one field
   const [skills, setSkills] = useState<string[]>(() => {
@@ -308,6 +341,81 @@ export const OnboardingPage: React.FC = () => {
     return true;
   };
 
+  const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setErrorMessage(null);
+    setResumeNote(null);
+
+    const validation = await validateResumePdf(file);
+    if (!validation.valid) {
+      setErrorMessage(validation.error || 'Please select a valid PDF file (max 650 KB).');
+      return;
+    }
+
+    setResumeUploading(true);
+    setResumeProgress(10);
+
+    try {
+      const parsePromise = parseResumePdf(file).catch(err => {
+        console.warn('Resume parse note:', err);
+        return null;
+      });
+
+      const uploadPromise = currentUser?.uid
+        ? uploadUserResume(currentUser.uid, file, resumeMeta.resumeStoragePath, pct => setResumeProgress(pct))
+        : Promise.resolve(null);
+
+      const [parsed, uploaded] = await Promise.all([parsePromise, uploadPromise]);
+
+      if (uploaded) {
+        setResumeMeta(uploaded);
+      }
+
+      if (parsed) {
+        setExtractedResume(parsed);
+        setReviewOpen(true);
+        setResumeNote(`Uploaded "${file.name}" — review the extracted details below to autofill.`);
+      } else {
+        setResumeNote(`Uploaded "${file.name}". No selectable text was found, so please fill in the fields manually.`);
+      }
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'Failed to upload resume. Please try again.');
+    } finally {
+      setResumeUploading(false);
+      setResumeProgress(0);
+    }
+  };
+
+  const handleApplyExtractedResume = async (updates: Partial<StudentProfile>) => {
+    if (updates.fullName) setFullName(updates.fullName);
+    if (updates.academicYear) setAcademicYear(updates.academicYear);
+    if (updates.department) setDepartment(updates.department);
+    if (updates.linkedinUrl) setLinkedinUrl(updates.linkedinUrl);
+    if (updates.skills && updates.skills.length > 0) {
+      const names = updates.skills
+        .map((s: any) => (typeof s === 'string' ? s : s?.name || ''))
+        .filter(Boolean);
+      if (names.length > 0) setSkills(names);
+    }
+    if (updates.projects && updates.projects.length > 0) {
+      setProjects(updates.projects as UserProfileProject[]);
+    }
+    if (updates.experiences && updates.experiences.length > 0) {
+      setExperiences(updates.experiences);
+    }
+    setExtraProfileFields(prev => ({
+      phone: updates.phone ?? prev.phone ?? '',
+      githubUrl: updates.githubUrl ?? prev.githubUrl ?? '',
+      education: updates.education ?? prev.education ?? '',
+      certifications: updates.certifications ?? prev.certifications ?? [],
+      achievements: updates.achievements ?? prev.achievements ?? []
+    }));
+    setResumeNote('Selected details have been autofilled below. Review and click Save to finish.');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
@@ -359,6 +467,16 @@ export const OnboardingPage: React.FC = () => {
         linkedinUrl: linkedinUrl.trim() || '',
         bio: aboutMe.trim() || '',
         aboutMe: aboutMe.trim() || '',
+        phone: extraProfileFields.phone || '',
+        githubUrl: extraProfileFields.githubUrl || '',
+        education: extraProfileFields.education || '',
+        certifications: extraProfileFields.certifications || [],
+        achievements: extraProfileFields.achievements || [],
+        resumeUrl: resumeMeta.resumeUrl || studentProfile?.resumeUrl || '',
+        resumeFileName: resumeMeta.resumeFileName || studentProfile?.resumeFileName || '',
+        resumeFileSize: resumeMeta.resumeFileSize || studentProfile?.resumeFileSize || 0,
+        resumeUploadedAt: resumeMeta.resumeUploadedAt || studentProfile?.resumeUploadedAt || '',
+        resumeStoragePath: resumeMeta.resumeStoragePath || studentProfile?.resumeStoragePath || '',
         skills: cleanedSkills,
         projects: cleanedProjects,
         experiences: cleanedExperiences,
@@ -452,6 +570,114 @@ export const OnboardingPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           
+          {/* ======================================================== */}
+          {/* RESUME AUTOFILL CARD (ABOVE FULL NAME)                   */}
+          {/* ======================================================== */}
+          <div className="card-white" style={{ padding: '24px 32px', borderRadius: 'var(--radius-lg)', border: '1px solid #121212' }}>
+            <input
+              ref={resumeInputRef}
+              type="file"
+              accept=".pdf,application/pdf"
+              onChange={handleResumeUpload}
+              style={{ display: 'none' }}
+              aria-label="Upload PDF resume to autofill profile"
+            />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
+                <div style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '12px',
+                  backgroundColor: '#121212',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <FileText size={20} />
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-main)' }}>
+                    Upload the resume to autofill the details
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                    {resumeMeta.resumeFileName
+                      ? `Uploaded: ${resumeMeta.resumeFileName}${resumeMeta.resumeFileSize ? ` (${formatFileSize(resumeMeta.resumeFileSize)})` : ''}`
+                      : 'PDF only (max 650 KB) — review extracted fields before saving.'}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={resumeUploading}
+                onClick={() => resumeInputRef.current?.click()}
+                style={{
+                  padding: '10px 20px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  borderRadius: 'var(--radius-pill)',
+                  backgroundColor: '#121212',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  cursor: resumeUploading ? 'not-allowed' : 'pointer',
+                  flexShrink: 0
+                }}
+              >
+                {resumeUploading ? (
+                  <Loader2 size={15} style={{ animation: 'spin 1s linear infinite' }} />
+                ) : (
+                  <Upload size={15} />
+                )}
+                <span>
+                  {resumeUploading
+                    ? `Uploading ${resumeProgress}%...`
+                    : resumeMeta.resumeFileName
+                      ? 'Replace PDF Resume'
+                      : 'Upload PDF Resume'}
+                </span>
+              </button>
+            </div>
+
+            {resumeUploading && (
+              <div style={{ marginTop: '12px', height: '5px', backgroundColor: 'var(--border-light)', borderRadius: '999px', overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${resumeProgress}%`, backgroundColor: '#121212', transition: 'width 0.15s ease' }} />
+              </div>
+            )}
+
+            {resumeNote && !resumeUploading && (
+              <div style={{ marginTop: '12px', fontSize: '12px', color: '#065F46', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: 'var(--radius-sm)', padding: '8px 12px' }}>
+                {resumeNote}
+              </div>
+            )}
+          </div>
+
+          <ResumeReviewModal
+            isOpen={reviewOpen}
+            onClose={() => setReviewOpen(false)}
+            extracted={extractedResume}
+            currentProfile={{
+              uid: currentUser?.uid || '',
+              name: fullName,
+              fullName,
+              email,
+              year: academicYear,
+              academicYear,
+              department,
+              linkedinUrl,
+              skills: skills.filter(Boolean),
+              projects: projects.filter(p => p.projectName.trim()),
+              experiences: experiences.filter(exp => exp.role.trim()),
+              onboardingCompleted: false,
+              ...extraProfileFields
+            }}
+            onApply={handleApplyExtractedResume}
+          />
+
           {/* ======================================================== */}
           {/* SECTION A: BASIC INFORMATION                             */}
           {/* ======================================================== */}
