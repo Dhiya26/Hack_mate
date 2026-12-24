@@ -107,7 +107,13 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
         resumeStoragePath: uploadResult.resumeStoragePath
       };
       onProfileUpdated(updatedProfile);
-      setStatusMessage(isReplace ? 'Resume replaced successfully.' : 'Resume uploaded successfully.');
+      setStatusMessage(
+        uploadResult.syncNote
+          ? uploadResult.syncNote
+          : isReplace
+            ? 'Resume replaced successfully.'
+            : 'Resume uploaded successfully.'
+      );
 
       if (parsed) {
         setExtractedData(parsed);
