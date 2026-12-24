@@ -29,11 +29,11 @@ import {
 
 export const StudentProfilePage: React.FC = () => {
   const { studentId } = useParams<{ studentId: string }>();
-  const { studentProfile, updateProfile, refreshProfile } = useAuth();
+  const { currentUser, studentProfile, updateProfile, refreshProfile } = useAuth();
 
   // If no studentId provided in route, default to logged-in user's profile
-  const targetId = studentId || studentProfile?.uid;
-  const [profile, setProfile] = useState<StudentProfile | null>(() => {
+  const targetId = studentId || studentProfile?.uid || currentUser?.uid;
+  const [fetchedProfile, setProfile] = useState<StudentProfile | null>(() => {
     if (!targetId) return null;
     if (studentProfile && studentProfile.uid === targetId) return studentProfile;
     return mockStore.getStudent(targetId) || null;
@@ -53,6 +53,26 @@ export const StudentProfilePage: React.FC = () => {
 
   const [inviteModalOpen, setInviteModalOpen] = useState(false);
 
+  // When viewing own profile (/profile) before onboarding is saved, show a starter profile
+  // backed by Firebase Auth so users can upload a resume or complete their profile immediately.
+  const profile: StudentProfile | null =
+    fetchedProfile ||
+    (!studentId && currentUser
+      ? {
+          uid: currentUser.uid,
+          name: currentUser.displayName || currentUser.email?.split('@')[0] || 'Student',
+          fullName: currentUser.displayName || currentUser.email?.split('@')[0] || 'Student',
+          email: currentUser.email || '',
+          year: '1st Year',
+          academicYear: '1st Year',
+          department: 'BE Computer Science and Engineering',
+          skills: [],
+          projects: [],
+          experiences: [],
+          onboardingCompleted: false
+        }
+      : null);
+
   if (!profile) {
     return (
       <div className="container-custom" style={{ padding: '80px 24px', textAlign: 'center' }}>
@@ -67,7 +87,10 @@ export const StudentProfilePage: React.FC = () => {
     );
   }
 
-  const isSelf = studentProfile?.uid === profile.uid;
+  const isSelf = Boolean(
+    (studentProfile?.uid && studentProfile.uid === profile.uid) ||
+    (currentUser?.uid && currentUser.uid === profile.uid)
+  );
   const matchResult = studentProfile && !isSelf
     ? calculateStudentToStudentMatch(studentProfile, profile)
     : null;
@@ -89,47 +112,79 @@ export const StudentProfilePage: React.FC = () => {
       {/* SUCCESS CONFIRMATION BANNER FOR LOGGED-IN STUDENT        */}
       {/* ======================================================== */}
       {isSelf && (
-        <div style={{
-          backgroundColor: '#ECFDF5',
-          border: '1px solid #10B981',
-          borderRadius: 'var(--radius-lg)',
-          padding: '14px 20px',
-          marginBottom: '24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '12px'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <CheckCircle2 size={20} style={{ color: '#059669', flexShrink: 0 }} />
-            <div>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#065F46' }}>
-                Profile Submitted & Live
-              </div>
-              <div style={{ fontSize: '12px', color: '#047857', marginTop: '2px' }}>
-                Your profile is active, synced, and discoverable in the HackMate directory.
+        profile.onboardingCompleted ? (
+          <div style={{
+            backgroundColor: '#ECFDF5',
+            border: '1px solid #10B981',
+            borderRadius: 'var(--radius-lg)',
+            padding: '14px 20px',
+            marginBottom: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '12px'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <CheckCircle2 size={20} style={{ color: '#059669', flexShrink: 0 }} />
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: '#065F46' }}>
+                  Profile Submitted & Live
+                </div>
+                <div style={{ fontSize: '12px', color: '#047857', marginTop: '2px' }}>
+                  Your profile is active, synced, and discoverable in the HackMate directory.
+                </div>
               </div>
             </div>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <Link
+                to="/discover"
+                className="pill-button-outline"
+                style={{ padding: '8px 16px', fontSize: '12px', backgroundColor: '#FFFFFF', textDecoration: 'none' }}
+              >
+                View in Directory
+              </Link>
+              <Link
+                to="/profile/edit"
+                className="pill-button-primary"
+                style={{ padding: '8px 16px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+              >
+                <Edit3 size={13} />
+                <span>Edit Profile</span>
+              </Link>
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
+        ) : (
+          <div style={{
+            backgroundColor: '#FEF3C7',
+            border: '1px solid #F59E0B',
+            borderRadius: 'var(--radius-lg)',
+            padding: '14px 20px',
+            marginBottom: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '12px'
+          }}>
+            <div>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: '#92400E' }}>
+                Complete Your Profile
+              </div>
+              <div style={{ fontSize: '12px', color: '#B45309', marginTop: '2px' }}>
+                Fill in your details or upload your PDF resume below to auto-populate your profile.
+              </div>
+            </div>
             <Link
-              to="/discover"
-              className="pill-button-outline"
-              style={{ padding: '8px 16px', fontSize: '12px', backgroundColor: '#FFFFFF', textDecoration: 'none' }}
-            >
-              View in Directory
-            </Link>
-            <Link
-              to="/profile/edit"
+              to="/onboarding"
               className="pill-button-primary"
               style={{ padding: '8px 16px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
             >
               <Edit3 size={13} />
-              <span>Edit Profile</span>
+              <span>Set Up Profile</span>
             </Link>
           </div>
-        </div>
+        )
       )}
 
       {/* ======================================================== */}
