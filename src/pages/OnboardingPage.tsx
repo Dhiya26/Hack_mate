@@ -359,27 +359,33 @@ export const OnboardingPage: React.FC = () => {
     setResumeProgress(10);
 
     try {
-      const parsePromise = parseResumePdf(file).catch(err => {
+      // Parse locally first so autofill opens immediately even on slow networks
+      const parsed = await parseResumePdf(file).catch(err => {
         console.warn('Resume parse note:', err);
         return null;
       });
 
-      const uploadPromise = currentUser?.uid
-        ? uploadUserResume(currentUser.uid, file, resumeMeta.resumeStoragePath, pct => setResumeProgress(pct))
-        : Promise.resolve(null);
-
-      const [parsed, uploaded] = await Promise.all([parsePromise, uploadPromise]);
-
-      if (uploaded) {
-        setResumeMeta(uploaded);
-      }
-
       if (parsed) {
         setExtractedResume(parsed);
         setReviewOpen(true);
-        setResumeNote(`Uploaded "${file.name}" — review the extracted details below to autofill.`);
+        setResumeNote(`Extracted details from "${file.name}" — review below to autofill.`);
       } else {
-        setResumeNote(`Uploaded "${file.name}". No selectable text was found, so please fill in the fields manually.`);
+        setResumeNote(`Loaded "${file.name}". No selectable text was found, so please fill in the fields manually.`);
+      }
+
+      if (currentUser?.uid) {
+        const uploaded = await uploadUserResume(
+          currentUser.uid,
+          file,
+          resumeMeta.resumeStoragePath,
+          pct => setResumeProgress(pct)
+        );
+        setResumeMeta(uploaded);
+        if (uploaded.syncNote) {
+          setResumeNote(uploaded.syncNote);
+        } else if (parsed) {
+          setResumeNote(`Uploaded "${file.name}" — review the extracted details below to autofill.`);
+        }
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'Failed to upload resume. Please try again.');
