@@ -25,13 +25,14 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
 
   // Hide navbar on login page
-  if (location.pathname === '/login') {
-    return null;
-  }
-
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+
+  // Hide navbar on login page
+  if (location.pathname === '/login') {
+    return null;
+  }
   
   const navLinks = [
     { label: 'Home', path: '/' },
