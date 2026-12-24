@@ -246,11 +246,13 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Lower Hero: 3 Highlight Cards matching Figma */}
+                    {/* Lower Hero: 3 Highlight Cards matching Figma */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '20px'
+            gap: '20px',
+            position: 'relative',
+            zIndex: 2
           }}>
             
             {/* Card 1: Featured Project Graphic Card */}
