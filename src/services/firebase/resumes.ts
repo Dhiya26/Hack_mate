@@ -174,7 +174,7 @@ async function syncResumeMetadataToProfile(
           { merge: true }
         ),
         new Promise<void>((_, reject) =>
-          setTimeout(() => reject(new Error('Saving resume to Firestore timed out. Please try again.')), 12000)
+          setTimeout(() => reject(new Error('Saving resume to Firestore timed out. Please try again.')), 30000)
         )
       ]);
     } catch (err: any) {
