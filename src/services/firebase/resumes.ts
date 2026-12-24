@@ -1,5 +1,5 @@
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from './firebase';
+import { auth, db, isFirebaseConfigured } from './firebase';
 import { mockStore } from '../mockStore';
 import { StudentProfile } from '../../types';
 
@@ -17,6 +17,8 @@ export interface ResumeUploadResult {
   resumeFileSize: number;
   resumeUploadedAt: string;
   resumeStoragePath: string;
+  syncedToCloud?: boolean;
+  syncNote?: string;
 }
 
 /**
@@ -147,45 +149,66 @@ export function downloadResumeFile(resumeUrl: string, fileName?: string): void {
 async function syncResumeMetadataToProfile(
   uid: string,
   meta: ResumeUploadResult
-): Promise<void> {
+): Promise<{ syncedToCloud: boolean; syncNote?: string }> {
   const existing = mockStore.getStudent(uid);
   if (existing) {
     mockStore.saveProfile({
       ...existing,
-      ...meta
+      resumeUrl: meta.resumeUrl,
+      resumeFileName: meta.resumeFileName,
+      resumeFileSize: meta.resumeFileSize,
+      resumeUploadedAt: meta.resumeUploadedAt,
+      resumeStoragePath: meta.resumeStoragePath
     });
   }
 
-  if (isFirebaseConfigured() && db) {
-    const docRef = doc(db, 'users', uid);
-    try {
-      await Promise.race([
-        setDoc(
-          docRef,
-          {
-            uid,
-            resumeUrl: meta.resumeUrl,
-            resumeFileName: meta.resumeFileName,
-            resumeFileSize: meta.resumeFileSize,
-            resumeUploadedAt: meta.resumeUploadedAt,
-            resumeStoragePath: meta.resumeStoragePath,
-            updatedAt: serverTimestamp()
-          },
-          { merge: true }
-        ),
-        new Promise<void>((_, reject) =>
-          setTimeout(() => reject(new Error('Saving resume to Firestore timed out. Please try again.')), 30000)
-        )
-      ]);
-    } catch (err: any) {
-      if (err?.code === 'permission-denied') {
-        throw new Error('Permission denied by Firestore rules. Please sign in as the profile owner.');
-      }
-      if (String(err?.message || '').toLowerCase().includes('maximum size')) {
-        throw new Error('This PDF exceeds Firestore document size limits. Please compress it under 650 KB and retry.');
-      }
-      throw new Error(err?.message || 'Failed to save resume to Firestore.');
+  if (!isFirebaseConfigured() || !db) {
+    return { syncedToCloud: false, syncNote: 'Saved locally (Firebase not configured).' };
+  }
+
+  if (auth && !auth.currentUser) {
+    return {
+      syncedToCloud: false,
+      syncNote: 'Saved locally on this device. Sign in with Firebase Auth to sync across devices.'
+    };
+  }
+
+  const docRef = doc(db, 'users', uid);
+  try {
+    await Promise.race([
+      setDoc(
+        docRef,
+        {
+          uid,
+          resumeUrl: meta.resumeUrl,
+          resumeFileName: meta.resumeFileName,
+          resumeFileSize: meta.resumeFileSize,
+          resumeUploadedAt: meta.resumeUploadedAt,
+          resumeStoragePath: meta.resumeStoragePath,
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      ),
+      new Promise<void>((_, reject) =>
+        setTimeout(() => reject(new Error('TIMEOUT')), 15000)
+      )
+    ]);
+    return { syncedToCloud: true };
+  } catch (err: any) {
+    const msg = String(err?.message || '').toLowerCase();
+    if (err?.code === 'permission-denied') {
+      throw new Error('Permission denied by Firestore rules. Please sign in as the profile owner.');
     }
+    if (msg.includes('maximum size')) {
+      throw new Error('This PDF exceeds Firestore document size limits. Please compress it under 650 KB and retry.');
+    }
+    if (msg === 'timeout' || err?.code === 'unavailable') {
+      return {
+        syncedToCloud: false,
+        syncNote: 'Cloud sync is slow or offline — resume is ready on this device and will sync when you save your profile.'
+      };
+    }
+    throw new Error(err?.message || 'Failed to save resume to Firestore.');
   }
 }
 
@@ -220,10 +243,14 @@ export async function uploadUserResume(
     resumeStoragePath: `firestore:users/${uid}`
   };
 
-  await syncResumeMetadataToProfile(uid, result);
+  const syncResult = await syncResumeMetadataToProfile(uid, result);
   onProgress?.(100);
 
-  return result;
+  return {
+    ...result,
+    syncedToCloud: syncResult.syncedToCloud,
+    syncNote: syncResult.syncNote
+  };
 }
 
 /**
