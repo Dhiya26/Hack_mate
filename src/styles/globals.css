@@ -255,3 +255,8 @@ input, textarea, select {
     min-height: 400px !important;
   }
 }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

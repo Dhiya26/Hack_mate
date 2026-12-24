@@ -5,8 +5,9 @@ import { calculateStudentToStudentMatch } from '../../services/firebase/matching
 import { CompatibilityBadge } from '../common/CompatibilityBadge';
 import { SkillTag } from '../common/SkillTag';
 import { useAuth } from '../../context/AuthContext';
-import { MapPin, Briefcase, GraduationCap, Clock, Send, Check, UserPlus } from 'lucide-react';
+import { MapPin, Briefcase, GraduationCap, Clock, Send, Check, UserPlus, FileText } from 'lucide-react';
 import { mockStore } from '../../services/mockStore';
+import { ResumePreviewModal } from '../resume/ResumePreviewModal';
 
 interface StudentCardProps {
   student: StudentProfile;
@@ -22,6 +23,7 @@ export const StudentCard: React.FC<StudentCardProps> = ({
   const { studentProfile } = useAuth();
   const activeUser = currentUserProfile || studentProfile;
   const isSelf = activeUser?.uid === student.uid;
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   // Calculate deterministic match score if viewing as a student
   const matchResult: MatchScoreResult | null = activeUser && !isSelf
@@ -180,7 +182,31 @@ export const StudentCard: React.FC<StudentCardProps> = ({
           <span>{student.availability?.status || 'Available'} ({student.availability?.hoursPerWeek || 10}h/wk)</span>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {student.resumeUrl && (
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              title={`View ${student.fullName}'s Resume (PDF)`}
+              aria-label={`View ${student.fullName}'s Resume`}
+              style={{
+                width: '30px',
+                height: '30px',
+                borderRadius: '50%',
+                border: '1px solid var(--border-light)',
+                backgroundColor: '#FFFFFF',
+                color: '#121212',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                flexShrink: 0,
+                transition: 'all 0.15s ease'
+              }}
+            >
+              <FileText size={14} />
+            </button>
+          )}
           <Link
             to={`/discover/${student.uid}`}
             className="pill-button-outline"
@@ -211,6 +237,16 @@ export const StudentCard: React.FC<StudentCardProps> = ({
           )}
         </div>
       </div>
+
+      {student.resumeUrl && (
+        <ResumePreviewModal
+          isOpen={resumeOpen}
+          onClose={() => setResumeOpen(false)}
+          resumeUrl={student.resumeUrl}
+          fileName={student.resumeFileName}
+          ownerName={student.fullName}
+        />
+      )}
     </div>
   );
 };

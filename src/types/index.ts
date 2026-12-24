@@ -85,8 +85,35 @@ export interface StudentProfile {
   githubUrl?: string;
   linkedinUrl?: string;
   portfolioUrl?: string;
+  phone?: string;
+  education?: string;
+  certifications?: string[];
+  achievements?: string[];
+  resumeUrl?: string;
+  resumeFileName?: string;
+  resumeFileSize?: number;
+  resumeUploadedAt?: any;
+  resumeStoragePath?: string;
   createdAt?: any;
   updatedAt?: any;
+}
+
+export interface ExtractedResumeData {
+  fullName: string | null;
+  email: string | null;
+  phone: string | null;
+  department: string | null;
+  academicYear: AcademicYear | null;
+  technicalSkills: string[];
+  programmingLanguages: string[];
+  projects: UserProfileProject[];
+  internships: UserProfileExperience[];
+  workExperience: UserProfileExperience[];
+  certifications: string[];
+  achievements: string[];
+  education: string | null;
+  linkedinUrl: string | null;
+  githubUrl: string | null;
 }
 
 export interface OpenRole {

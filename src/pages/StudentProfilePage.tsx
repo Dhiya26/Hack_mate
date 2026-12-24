@@ -6,6 +6,7 @@ import { getStudentProfile } from '../services/firebase/profiles';
 import { calculateStudentToStudentMatch } from '../services/firebase/matching';
 import { CompatibilityBadge } from '../components/common/CompatibilityBadge';
 import { InviteStudentModal } from '../components/team/InviteStudentModal';
+import { ResumeSection } from '../components/resume/ResumeSection';
 import { StudentProfile } from '../types';
 import { 
   GraduationCap, 
@@ -28,7 +29,7 @@ import {
 
 export const StudentProfilePage: React.FC = () => {
   const { studentId } = useParams<{ studentId: string }>();
-  const { studentProfile } = useAuth();
+  const { studentProfile, updateProfile, refreshProfile } = useAuth();
 
   // If no studentId provided in route, default to logged-in user's profile
   const targetId = studentId || studentProfile?.uid;
@@ -209,6 +210,26 @@ export const StudentProfilePage: React.FC = () => {
                   >
                     <Linkedin size={14} />
                     <span>LinkedIn Profile</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+
+                {profile.githubUrl && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      color: '#E0DDD7',
+                      textDecoration: 'none',
+                      fontWeight: 600
+                    }}
+                  >
+                    <Code size={14} />
+                    <span>GitHub</span>
                     <ExternalLink size={12} />
                   </a>
                 )}
@@ -501,8 +522,60 @@ export const StudentProfilePage: React.FC = () => {
                   <span style={{ color: 'var(--text-main)' }}>{displayEmail}</span>
                 </div>
               )}
+              {profile.phone && (
+                <div>
+                  <span style={{ color: 'var(--text-secondary)' }}>Phone:</span>{' '}
+                  <span style={{ color: 'var(--text-main)' }}>{profile.phone}</span>
+                </div>
+              )}
+              {profile.education && (
+                <div style={{ marginTop: '4px', paddingTop: '8px', borderTop: '1px solid var(--border-light)' }}>
+                  <span style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: '3px' }}>Education:</span>
+                  <span style={{ color: 'var(--text-main)', whiteSpace: 'pre-line', lineHeight: '1.5' }}>{profile.education}</span>
+                </div>
+              )}
             </div>
           </div>
+
+          {/* 4. RESUME SECTION (Owner: upload/preview/replace/delete; Peers: read-only if uploaded) */}
+          <ResumeSection
+            profile={profile}
+            isOwner={isSelf}
+            onProfileUpdated={updated => {
+              setProfile(updated);
+              if (isSelf) {
+                refreshProfile().catch(() => {});
+              }
+            }}
+            saveProfileChanges={updateProfile}
+          />
+
+          {/* Optional Certifications & Achievements (only shown when populated) */}
+          {profile.certifications && profile.certifications.length > 0 && (
+            <div className="card-white" style={{ padding: '24px', borderRadius: 'var(--radius-lg)' }}>
+              <h4 style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '10px' }}>
+                CERTIFICATIONS
+              </h4>
+              <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', color: 'var(--text-main)' }}>
+                {profile.certifications.map((cert, idx) => (
+                  <li key={idx}>{cert}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {profile.achievements && profile.achievements.length > 0 && (
+            <div className="card-white" style={{ padding: '24px', borderRadius: 'var(--radius-lg)' }}>
+              <h4 style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '10px' }}>
+                ACHIEVEMENTS
+              </h4>
+              <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', color: 'var(--text-main)' }}>
+                {profile.achievements.map((ach, idx) => (
+                  <li key={idx}>{ach}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
         </div>
 
