@@ -1,0 +1,62 @@
+:root {
+  /* Warm editorial background canvas matching Figma */
+  --bg-page: #F4EFE6;
+  --bg-page-subtle: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-card-hover: #FCFAF7;
+  
+  /* Dark Hero & Capsule Containers */
+  --bg-dark-island: #121212;
+  --bg-dark-island-elevated: #1C1C1C;
+  --bg-dark-card: #181818;
+  --bg-dark-subtle: #242424;
+
+  /* Typography Colors */
+  --text-main: #141413;
+  --text-secondary: #5E5B54;
+  --text-muted: #8E8A81;
+  --text-inverse: #FAF7F2;
+  --text-inverse-muted: #A3A099;
+
+  /* Brand Accents */
+  --accent-terracotta: #E8593A;
+  --accent-terracotta-hover: #D64A2B;
+  --accent-terracotta-subtle: #FDF1EE;
+  
+  --accent-sage: #386641;
+  --accent-sage-subtle: #EDF4ED;
+  --accent-amber: #D97706;
+  --accent-amber-subtle: #FEF3C7;
+  --accent-blue: #2563EB;
+  --accent-blue-subtle: #EFF6FF;
+
+  /* Borders & Hairlines */
+  --border-light: rgba(20, 20, 19, 0.08);
+  --border-light-strong: rgba(20, 20, 19, 0.16);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-dark-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-md: 0 4px 14px rgba(20, 20, 19, 0.06), 0 1px 3px rgba(20, 20, 19, 0.03);
+  --shadow-lg: 0 12px 32px rgba(20, 20, 19, 0.09), 0 3px 8px rgba(20, 20, 19, 0.04);
+  --shadow-dark: 0 20px 45px rgba(0, 0, 0, 0.35);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Fonts */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout Spacing */
+  --header-height: 72px;
+  --dock-width: 56px;
+  --max-content-width: 1240px;
+}
