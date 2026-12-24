@@ -201,7 +201,7 @@ export const WelcomePreviewPage: React.FC = () => {
               <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-terracotta)', fontFamily: 'var(--font-mono)' }}>SCENE 02 // 1.2s – 2.8s</div>
               <h4 style={{ fontSize: '14px', fontWeight: 700, margin: '6px 0 4px', color: 'var(--text-main)' }}>The Idea (Individual Spark)</h4>
               <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                Streams of code curve around the event horizon. Narrative reveals: <em>"Alone, you imagine..."</em> with a pulsing terracotta spark.
+                Streams of code curve around the event horizon. Narrative reveals: <em>"Collaboration meets innovation..."</em> with a pulsing terracotta spark.
               </p>
             </div>
 
@@ -217,7 +217,7 @@ export const WelcomePreviewPage: React.FC = () => {
               <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-terracotta)', fontFamily: 'var(--font-mono)' }}>SCENE 04 // 4.2s – 5.5s</div>
               <h4 style={{ fontSize: '14px', fontWeight: 700, margin: '6px 0 4px', color: 'var(--text-main)' }}>The Reveal (Celestial Iris Bloom)</h4>
               <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                The singularity blooms into a fiery celestial iris, revealing the HackMate emblem, wordmark, and <strong>"Alone, You Imagine. Together, You Innovate."</strong>
+                The singularity blooms into a fiery celestial iris, revealing the HackMate emblem, wordmark, and <strong>"Collaboration Meets Innovation."</strong>
               </p>
             </div>
 

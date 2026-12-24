@@ -151,8 +151,8 @@ export const LandingPage: React.FC = () => {
                 color: '#FAF7F2',
                 marginBottom: '22px'
               }}>
-                <span className="font-serif" style={{ display: 'block' }}>Alone, You Imagine.</span>
-                <span className="italic-serif" style={{ color: '#E8E5DD', display: 'block', marginTop: '6px' }}>Together, You Innovate.</span>
+                <span className="font-serif" style={{ display: 'block' }}>Collaboration</span>
+                <span className="italic-serif" style={{ color: '#E8E5DD', display: 'block', marginTop: '6px' }}>Meets Innovation.</span>
               </h1>
 
               {/* Subtext Paragraph */}

@@ -927,7 +927,7 @@ export const LoginPage: React.FC = () => {
                     { s: 1, title: 'Stream Initialized', desc: 'Secure connection active' },
                     { s: 2, title: 'The Seed', desc: 'Solitary idea in motion' },
                     { s: 3, title: 'Warp Influx', desc: 'Gravitating complementary minds' },
-                    { s: 4, title: 'Celestial Iris Bloom', desc: 'Alone Imagine, Together Innovate' },
+                    { s: 4, title: 'Celestial Iris Bloom', desc: 'Collaboration Meets Innovation' },
                     { s: 5, title: 'Dashboard Ready', desc: 'Transitioning to sprint workspace' },
                   ].map(item => {
                     const isActive = currentScene === item.s;
@@ -1307,7 +1307,7 @@ export const LoginPage: React.FC = () => {
                       marginBottom: '8px',
                       textShadow: '0 2px 20px rgba(0, 0, 0, 0.9)',
                     }}>
-                      "Alone, you imagine..."
+                      "Collaboration meets innovation..."
                     </h2>
                     <p style={{
                       fontFamily: '"JetBrains Mono", monospace',
@@ -1429,9 +1429,9 @@ export const LoginPage: React.FC = () => {
                       letterSpacing: '-0.02em',
                       textShadow: '0 4px 30px rgba(0, 0, 0, 0.95)',
                     }}>
-                      Alone, You Imagine.{' '}
+                      Collaboration{' '}
                       <span style={{ fontStyle: 'italic', color: '#E8593A' }}>
-                        Together, You Innovate.
+                        Meets Innovation.
                       </span>
                     </h1>
 
