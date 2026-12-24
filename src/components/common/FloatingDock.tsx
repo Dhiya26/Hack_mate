@@ -114,7 +114,11 @@ export const FloatingDock: React.FC = () => {
           })}
         >
           <img
-            src={studentProfile?.avatarUrl || '/images/img.jpg'}
+            src={
+              studentProfile?.avatarUrl && !studentProfile.avatarUrl.includes('dicebear.com')
+                ? studentProfile.avatarUrl
+                : '/images/img.jpg'
+            }
             alt={studentProfile?.fullName || 'Profile'}
             style={{
               width: '32px',

@@ -324,7 +324,11 @@ export const Navbar: React.FC = () => {
                     }}
                   >
                     <img
-                      src={studentProfile?.avatarUrl || '/images/img.jpg'}
+                      src={
+                        studentProfile?.avatarUrl && !studentProfile.avatarUrl.includes('dicebear.com')
+                          ? studentProfile.avatarUrl
+                          : '/images/img.jpg'
+                      }
                       alt={studentProfile?.fullName || 'My Profile'}
                       style={{
                         width: '32px',
