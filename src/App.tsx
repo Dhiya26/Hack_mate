@@ -29,7 +29,7 @@ import { WelcomePreviewPage } from './pages/WelcomePreviewPage';
 // Protected Route Guard
 const ProtectedRoute: React.FC<{ children: React.ReactNode; requireOnboarding?: boolean }> = ({
   children,
-  requireOnboarding = true
+  requireOnboarding = false
 }) => {
   const { currentUser, studentProfile, loading, isGuest } = useAuth();
 
