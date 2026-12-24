@@ -114,7 +114,7 @@ export const FloatingDock: React.FC = () => {
           })}
         >
           <img
-            src={studentProfile?.avatarUrl || '/images/default-avatar.jpg'}
+            src={studentProfile?.avatarUrl || '/images/img.jpg'}
             alt={studentProfile?.fullName || 'Profile'}
             style={{
               width: '32px',
